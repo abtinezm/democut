@@ -1,0 +1,156 @@
+{
+  "name": "terminal",
+  "description": "Terminal-first: a black stage and an ink shell, for CLI and Claude Code skill demos that live in a prompt rather than a window.",
+  "output": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30
+  },
+  "colours": {
+    "background": "#000000",
+    "surface": "#0D0D0F",
+    "border": "#2A2A31",
+    "accent": "#C8FF2E",
+    "alert": "#FF4D2E",
+    "text": "#F3EFE6",
+    "muted": "#8A8A93",
+    "terminal_background": "#121215",
+    "terminal_text": "#C9C6BE",
+    "terminal_command": "#F3EFE6",
+    "terminal_result": "#C8FF2E",
+    "mask": "#2A2A31"
+  },
+  "layout": {
+    "safe_side": 64,
+    "label_y": 128,
+    "label_size": 38,
+    "headline_size": 62,
+    "headline_y": 196,
+    "headline_line_spacing": 10,
+    "stage": {
+      "x": 40,
+      "y": 350,
+      "w": 1000,
+      "h": 1056
+    },
+    "stage_top_bare": 240,
+    "card_padding": 14,
+    "card_border": 2,
+    "title_size": 96,
+    "title_y": 830,
+    "title_line_spacing": 18,
+    "subtitle_size": 46,
+    "subtitle_gap": 60,
+    "badge_y": 1840,
+    "badge_size": 28,
+    "progress_height": 6,
+    "push_in": 0.06
+  },
+  "terminal": {
+    "chrome_height": 54,
+    "padding_x": 36,
+    "padding_top": 30,
+    "padding_bottom": 30,
+    "min_font_size": 40,
+    "max_font_size": 76,
+    "line_spacing": 0.55,
+    "mono_advance": 0.6,
+    "typewriter_chunk": 2
+  },
+  "caption": {
+    "family": "Barlow",
+    "size": 75,
+    "colour": "#F3EFE6",
+    "box_colour": "#000000",
+    "box_alpha": 35,
+    "box_padding": 20,
+    "margin_h": 80,
+    "margin_v": 300
+  },
+  "voice": {
+    "lead_in": 0.04,
+    "tail": 0.38
+  },
+  "audio": {
+    "loudness_lufs": -16.0,
+    "true_peak_dbfs": -1.5,
+    "lra": 11.0
+  },
+  "motion": {
+    "transitions": [
+      "cut",
+      "whip-pan"
+    ],
+    "transition_frames": 12,
+    "energy": 0.85,
+    "grain": 0.05,
+    "stage_tones": ["ink"],
+    "title_tone": "ink",
+    "cta_tone": "accent",
+    "window": {
+      "x": 40,
+      "y": 150,
+      "w": 910,
+      "h": 1264,
+      "chrome": 0,
+      "radius": 10,
+      "border": 0
+    },
+    "split_gap": 26,
+    "hud": {
+      "y": 208,
+      "size": 28,
+      "height": 46
+    },
+    "headline": {
+      "size": 92,
+      "min_size": 56,
+      "max_lines": 2,
+      "margin": 26,
+      "padding_x": 26,
+      "padding_y": 12
+    },
+    "caption": {
+      "top": 1421,
+      "size": 100,
+      "min_size": 90,
+      "line_height": 115,
+      "max_chars": 18
+    },
+    "label": {
+      "size": 40
+    },
+    "title": {
+      "size": 168,
+      "min_size": 84,
+      "max_lines": 4
+    },
+    "subtitle": {
+      "size": 66,
+      "min_size": 40
+    },
+    "strip": {
+      "size": 40,
+      "line_height": 52
+    },
+    "timeline": {
+      "y": 1560,
+      "h": 56
+    },
+    "terminal": {
+      "padding_x": 28,
+      "padding_y": 28,
+      "min_font_size": 40,
+      "max_font_size": 92,
+      "line_spacing": 0.5,
+      "mono_advance": 0.6
+    },
+    "safe": {
+      "top": 192,
+      "bottom": 384,
+      "right": 130
+    },
+    "push_in": 0.12,
+    "drift": 0.06
+  }
+}

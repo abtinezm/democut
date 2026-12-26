@@ -1,0 +1,224 @@
+{
+  "version": 1,
+  "project": "meta-demo",
+  "language": "fr",
+  "preset": "democut",
+  "style": {
+    "look": "salle-de-montage",
+    "accent": "volt",
+    "base": "ink"
+  },
+  "source_label": "RIEN N'EST SIMULÉ",
+  "voice": {
+    "name": "javert",
+    "rate": 185,
+    "engine": "auto"
+  },
+  "post": {
+    "captions": [
+      "Cette vidéo s'est montée toute seule : Claude a démarré le projet, DemoCut a monté, et tout ce que tu vois est le vrai Studio. (Voix de synthèse.)",
+      "Un fichier lâché, une remarque, une couleur, un rendu. DemoCut filmé par DemoCut, puis monté par DemoCut.",
+      "Tu laisserais ton IA monter ta démo ? Ici elle a noté les remarques, réglé le style et lancé un premier plan, sans quitter la conversation."
+    ],
+    "hashtags": [
+      "#dev",
+      "#claudecode",
+      "#montagevideo",
+      "#opensource",
+      "#democut"
+    ],
+    "pinned_comment": "Tu veux voir ton outil passer dedans ? Écris son nom ici. Le lien est en bio."
+  },
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "capture",
+      "source": "../rushes/studio-session.mp4",
+      "in": "00:00:49.320",
+      "out": "00:00:51.620",
+      "zoom": {
+        "x": 20,
+        "y": 194,
+        "w": 424,
+        "h": 589
+      },
+      "evidence": "studio-session.mp4 00:00:49.320-00:00:51.620, the finished video playing in the Studio",
+      "headline": "Cette vidéo s'est montée toute *seule*",
+      "voice": "Moi, je n'ai rien monté.",
+      "min_duration": 1.6,
+      "max_duration": 1.95,
+      "tail": 0.1
+    },
+    {
+      "id": "claude",
+      "type": "artifact",
+      "source": "assets/mcp-session.png",
+      "voice": "J'ai demandé à Claude. Il a noté mes remarques, réglé le style, et lancé un premier plan.",
+      "sticker": [
+        {
+          "text": "VRAI ÉCHANGE",
+          "at": 0.9,
+          "for": 4.2,
+          "slot": "bottom-right"
+        }
+      ],
+      "evidence": "demo/mcp-session.txt, the calls of a real claude -p run on this project"
+    },
+    {
+      "id": "studio",
+      "type": "capture",
+      "source": "../rushes/studio-session.mp4",
+      "in": "00:00:00.070",
+      "out": "00:00:01.070",
+      "zoom": {
+        "x": 50,
+        "y": 76,
+        "w": 548,
+        "h": 761
+      },
+      "evidence": "studio-session.mp4 00:00:00.070-00:00:01.070, the Studio before anything is dropped",
+      "voice": "Le Studio, c'est pareil."
+    },
+    {
+      "id": "depot",
+      "type": "capture",
+      "source": "../rushes/studio-session.mp4",
+      "in": "00:00:02.630",
+      "out": "00:00:04.130",
+      "zoom": {
+        "x": 184,
+        "y": 4,
+        "w": 560,
+        "h": 778
+      },
+      "evidence": "studio-session.mp4 00:00:02.630-00:00:04.130, the file that was dropped, read by the Studio",
+      "voice": "Tu lâches un fichier."
+    },
+    {
+      "id": "montage",
+      "type": "capture",
+      "source": "../rushes/studio-session.mp4",
+      "in": "00:00:07.960",
+      "out": "00:00:09.760",
+      "zoom": {
+        "x": 16,
+        "y": 145,
+        "w": 470,
+        "h": 653
+      },
+      "evidence": "studio-session.mp4 00:00:07.960-00:00:09.760, the first version, scene by scene",
+      "voice": "Il propose un montage."
+    },
+    {
+      "id": "remarque",
+      "type": "capture",
+      "source": "../rushes/studio-session.mp4",
+      "in": "00:00:13.780",
+      "out": "00:00:17.280",
+      "zoom": {
+        "x": 190,
+        "y": 248,
+        "w": 400,
+        "h": 556
+      },
+      "evidence": "studio-session.mp4 00:00:13.780-00:00:17.280, a comment typed on a scene",
+      "voice": "Tu laisses une remarque, comme à un monteur.",
+      "emoji": [
+        {
+          "name": "eyes",
+          "at": 1.7
+        }
+      ]
+    },
+    {
+      "id": "couleur",
+      "type": "capture",
+      "source": "../rushes/studio-session.mp4",
+      "in": "00:00:20.490",
+      "out": "00:00:22.090",
+      "zoom": {
+        "x": 8,
+        "y": 44,
+        "w": 392,
+        "h": 545
+      },
+      "evidence": "studio-session.mp4 00:00:20.490-00:00:22.090, the accent goes from volt to flash",
+      "voice": "Tu changes la couleur."
+    },
+    {
+      "id": "apercu",
+      "type": "capture",
+      "source": "../rushes/studio-session.mp4",
+      "in": "00:00:23.280",
+      "out": "00:00:24.880",
+      "zoom": {
+        "x": 732,
+        "y": 264,
+        "w": 388,
+        "h": 539
+      },
+      "evidence": "studio-session.mp4 00:00:23.280-00:00:24.880, the preview once drawn again",
+      "voice": "Toute la vidéo se redessine."
+    },
+    {
+      "id": "papier",
+      "type": "capture",
+      "source": "../rushes/studio-session.mp4",
+      "in": "00:00:27.580",
+      "out": "00:00:28.730",
+      "zoom": {
+        "x": 732,
+        "y": 264,
+        "w": 388,
+        "h": 539
+      },
+      "evidence": "studio-session.mp4 00:00:27.580-00:00:28.730, the preview on paper instead of ink",
+      "voice": "Pareil pour le fond."
+    },
+    {
+      "id": "rendu",
+      "type": "capture",
+      "source": "../rushes/studio-session.mp4",
+      "in": "00:00:40.020",
+      "out": "00:00:44.420",
+      "zoom": {
+        "x": 588,
+        "y": 58,
+        "w": 606,
+        "h": 842
+      },
+      "evidence": "studio-session.mp4 00:00:40.020-00:00:44.420, the progress of the render",
+      "voice": "Tu lances le rendu, et chaque image se dessine sur ta machine."
+    },
+    {
+      "id": "ouverture",
+      "type": "capture",
+      "source": "../rushes/studio-session.mp4",
+      "in": "00:00:45.320",
+      "out": "00:00:48.820",
+      "zoom": {
+        "x": 12,
+        "y": 88,
+        "w": 440,
+        "h": 611
+      },
+      "evidence": "studio-session.mp4 00:00:45.320-00:00:48.820, the finished video opens",
+      "voice": "Et voilà. La vidéo s'ouvre, déjà montée.",
+      "emoji": [
+        {
+          "name": "clap",
+          "at": 1.6
+        }
+      ]
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "title": "Ta démo, sans *montage*",
+      "subtitle": "python -m democut studio",
+      "voice": "À toi. Le lien est en bio.",
+      "min_duration": 3.0,
+      "evidence": "framing, no factual claim"
+    }
+  ]
+}

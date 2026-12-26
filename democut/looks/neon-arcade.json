@@ -1,0 +1,260 @@
+{
+  "order": 3,
+  "slug": "neon-arcade",
+  "name": "Néon Arcade",
+  "tone": "Ludique, gaming. Ta démo est une partie, chaque preuve fait monter le score.",
+  "tone_en": "Playful. Your demo is a game, and every proof raises the score.",
+  "description": "Your demo as a pixel game on a 12 px grid: every proof scores.",
+  "palette": {
+    "shade": "#000000",
+    "bg": "#0B0416",
+    "surface": "#170A2B",
+    "ink": "#F8F0FF",
+    "accent": "#FF2E9A",
+    "accent2": "#29E7FF",
+    "accent3": "#FFE14A",
+    "caption_plate": "#0B0416",
+    "caption_ink": "#FFFFFF",
+    "caption_active_bg": "#FF2E9A",
+    "caption_active_ink": "#0B0416"
+  },
+  "knobs": {
+    "accent": {
+      "type": "choice",
+      "label": "Couleurs de la borne",
+      "label_en": "Colours of the cabinet",
+      "default": "magenta",
+      "options": {
+        "magenta": {
+          "label": "Magenta et cyan",
+          "label_en": "Magenta and cyan"
+        },
+        "ambre": {
+          "label": "Ambre et rouge",
+          "label_en": "Amber and red",
+          "set": {
+            "bg": "#120702",
+            "surface": "#241006",
+            "ink": "#FFF3DC",
+            "accent": "#FF9D1E",
+            "accent2": "#FF5A36",
+            "accent3": "#FFE9A8",
+            "caption_plate": "#120702",
+            "caption_active_bg": "#FF9D1E",
+            "caption_active_ink": "#120702"
+          }
+        },
+        "glace": {
+          "label": "Cyan et blanc",
+          "label_en": "Cyan and white",
+          "set": {
+            "bg": "#030B1A",
+            "surface": "#08182F",
+            "ink": "#EEFBFF",
+            "accent": "#35D6FF",
+            "accent2": "#FF6FB5",
+            "accent3": "#FFFFFF",
+            "caption_plate": "#030B1A",
+            "caption_active_bg": "#35D6FF",
+            "caption_active_ink": "#030B1A"
+          }
+        }
+      }
+    },
+    "glow": {
+      "type": "range",
+      "label": "Halo",
+      "label_en": "Glow",
+      "min": 0,
+      "max": 1,
+      "step": 0.05,
+      "default": 0.7
+    },
+    "scanlines": {
+      "type": "range",
+      "label": "Lignes CRT",
+      "label_en": "CRT lines",
+      "min": 0,
+      "max": 0.45,
+      "step": 0.05,
+      "default": 0.25
+    },
+    "energy": {
+      "type": "range",
+      "label": "Énergie",
+      "label_en": "Energy",
+      "min": 0.6,
+      "max": 1.4,
+      "step": 0.1,
+      "default": 1.1,
+      "motion_only": true
+    },
+    "stickers": {
+      "type": "range",
+      "label": "Stickers par scène",
+      "label_en": "Stickers per scene",
+      "min": 0,
+      "max": 3,
+      "step": 1,
+      "default": 1
+    }
+  },
+  "contrast": [
+    [
+      "caption_ink",
+      "caption_plate",
+      7
+    ],
+    [
+      "caption_active_ink",
+      "caption_active_bg",
+      4.5
+    ],
+    [
+      "ink",
+      "bg",
+      7
+    ],
+    [
+      "ink",
+      "surface",
+      7
+    ]
+  ],
+  "fixed": [
+    "pixel type on a 12 px grid",
+    "the creature",
+    "dark ground",
+    "no soft easing",
+    "score shows measured numbers only"
+  ],
+  "motifs": [
+    "terminal creature: dashed while the product is unseen, solid once the proof lands",
+    "HUD fed by real numbers of the demo",
+    "scanlines and phosphor glow",
+    "brick floor"
+  ],
+  "variant": {
+    "label": "couleurs = ambre, halo 0,9",
+    "set": {
+      "accent": "ambre",
+      "glow": 0.9
+    }
+  },
+  "engine": {
+    "type": {
+      "title": "press-start",
+      "accent": "press-start",
+      "label": "pixelify",
+      "caption": "pixelify",
+      "mono": "vt323",
+      "mono_bold": "vt323"
+    },
+    "colours": {
+      "background": "bg",
+      "surface": "surface",
+      "border": "accent2",
+      "accent": "accent",
+      "alert": "accent",
+      "text": "ink",
+      "muted": "accent2",
+      "terminal_background": "surface",
+      "terminal_text": "ink",
+      "terminal_command": "ink",
+      "terminal_prompt": "accent3",
+      "terminal_result": "accent2",
+      "terminal_result_ink": "bg",
+      "mask": "surface",
+      "mask_hatch": "accent2"
+    },
+    "tones": {
+      "ink": {
+        "ground": "bg",
+        "ink": "ink",
+        "mark": "accent2",
+        "word": "accent3",
+        "highlight": {
+          "ground": "accent3",
+          "ink": "bg"
+        },
+        "cut": "accent3"
+      },
+      "paper": {
+        "ground": "surface",
+        "ink": "ink",
+        "mark": "accent2",
+        "word": "accent3",
+        "highlight": {
+          "ground": "accent3",
+          "ink": "bg"
+        },
+        "cut": "accent3"
+      },
+      "volt": {
+        "ground": "accent3",
+        "ink": "bg",
+        "mark": "bg",
+        "word": "bg",
+        "highlight": {
+          "ground": "bg",
+          "ink": "ink"
+        },
+        "cut": "bg"
+      },
+      "tomato": {
+        "ground": "accent",
+        "ink": "bg",
+        "mark": "bg",
+        "word": "bg",
+        "highlight": {
+          "ground": "accent3",
+          "ink": "bg"
+        },
+        "cut": "bg"
+      }
+    },
+    "caption": {
+      "size": 108,
+      "min_size": 76,
+      "max_chars": 18,
+      "word_padding": 0.12,
+      "word_gap": 0.12,
+      "style": "surligne",
+      "upper": false
+    },
+    "title": {
+      "size": 132,
+      "min_size": 60,
+      "leading": 1.3
+    },
+    "terminal": {
+      "advance": 0.4,
+      "min": 52,
+      "max": 124
+    },
+    "grounds": {
+      "stage": [
+        "ink"
+      ],
+      "title": "ink",
+      "cta": "ink"
+    },
+    "tint": [
+      "accent",
+      "caption_active_bg"
+    ],
+    "transitions": [
+      "pixel-dissolve",
+      "glitch"
+    ],
+    "sfx": "chip",
+    "tracking": 0,
+    "upper": true,
+    "reach": {
+      "title": {"hold": "ink", "edge": [0.05, 0, 0.05, 0], "turn": [0]},
+      "card": {"edge": [12, 12, 12, 12], "turn": 0},
+      "sticker": {"edge": 12, "turn": 0}
+    },
+    "flat": {"align": "left", "title_shadow": {"colour": "accent", "offset": 8}}
+  }
+}

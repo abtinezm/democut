@@ -1,0 +1,262 @@
+{
+  "caprasimo": {
+    "file": "Caprasimo-Regular.ttf",
+    "family": "Caprasimo",
+    "weight": "400",
+    "style": "normal",
+    "libass": "Caprasimo",
+    "licence": "OFL-1.1",
+    "licence_file": "Caprasimo-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/caprasimo"
+  },
+  "inter-tight-500": {
+    "file": "InterTight-Medium.ttf",
+    "family": "Inter Tight",
+    "weight": "500",
+    "style": "normal",
+    "libass": "Inter Tight Medium",
+    "licence": "OFL-1.1",
+    "licence_file": "InterTight-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/intertight"
+  },
+  "inter-tight-800": {
+    "file": "InterTight-ExtraBold.ttf",
+    "family": "Inter Tight",
+    "weight": "800",
+    "style": "normal",
+    "libass": "Inter Tight ExtraBold",
+    "licence": "OFL-1.1",
+    "licence_file": "InterTight-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/intertight"
+  },
+  "press-start": {
+    "file": "PressStart2P-Regular.ttf",
+    "family": "Press Start 2P",
+    "weight": "400",
+    "style": "normal",
+    "libass": "Press Start 2P",
+    "licence": "OFL-1.1",
+    "licence_file": "PressStart2P-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/pressstart2p"
+  },
+  "pixelify": {
+    "file": "PixelifySans-Bold.ttf",
+    "family": "Pixelify Sans",
+    "weight": "700",
+    "style": "normal",
+    "libass": "Pixelify Sans",
+    "licence": "OFL-1.1",
+    "licence_file": "PixelifySans-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/pixelifysans"
+  },
+  "vt323": {
+    "file": "VT323-Regular.ttf",
+    "family": "VT323",
+    "weight": "400",
+    "style": "normal",
+    "libass": "VT323",
+    "licence": "OFL-1.1",
+    "licence_file": "VT323-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/vt323"
+  },
+  "dynapuff": {
+    "file": "DynaPuff-Bold.ttf",
+    "family": "DynaPuff",
+    "weight": "700",
+    "style": "normal",
+    "libass": "DynaPuff",
+    "licence": "OFL-1.1",
+    "licence_file": "DynaPuff-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/dynapuff"
+  },
+  "baloo": {
+    "file": "Baloo2-ExtraBold.ttf",
+    "family": "Baloo 2",
+    "weight": "800",
+    "style": "normal",
+    "libass": "Baloo 2 ExtraBold",
+    "licence": "OFL-1.1",
+    "licence_file": "Baloo2-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/baloo2"
+  },
+  "bodoni": {
+    "file": "BodoniModa-SemiBold.ttf",
+    "family": "Bodoni Moda",
+    "weight": "600",
+    "style": "normal",
+    "libass": "Bodoni Moda 28pt SemiBold",
+    "licence": "OFL-1.1",
+    "licence_file": "BodoniModa-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/bodonimoda"
+  },
+  "bodoni-italic": {
+    "file": "BodoniModa-SemiBoldItalic.ttf",
+    "family": "Bodoni Moda",
+    "weight": "600",
+    "style": "italic",
+    "libass": "Bodoni Moda 28pt SemiBold",
+    "licence": "OFL-1.1",
+    "licence_file": "BodoniModa-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/bodonimoda"
+  },
+  "tenor": {
+    "file": "TenorSans-Regular.ttf",
+    "family": "Tenor Sans",
+    "weight": "400",
+    "style": "normal",
+    "libass": "Tenor Sans",
+    "licence": "OFL-1.1",
+    "licence_file": "TenorSans-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/tenorsans"
+  },
+  "saira": {
+    "file": "Saira-ExtraBold.ttf",
+    "family": "Saira",
+    "weight": "800",
+    "style": "normal",
+    "libass": "Saira ExtraBold",
+    "licence": "OFL-1.1",
+    "licence_file": "Saira-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/saira"
+  },
+  "b612-mono-bold": {
+    "file": "B612Mono-Bold.ttf",
+    "family": "B612 Mono",
+    "weight": "700",
+    "style": "normal",
+    "libass": "B612 Mono",
+    "licence": "OFL-1.1",
+    "licence_file": "B612Mono-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/b612mono"
+  },
+  "permanent-marker": {
+    "file": "PermanentMarker-Regular.ttf",
+    "family": "Permanent Marker",
+    "weight": "400",
+    "style": "normal",
+    "libass": "Permanent Marker",
+    "licence": "Apache-2.0",
+    "licence_file": "PermanentMarker-Apache.txt",
+    "source": "https://github.com/google/fonts/tree/main/apache/permanentmarker"
+  },
+  "gochi": {
+    "file": "GochiHand-Regular.ttf",
+    "family": "Gochi Hand",
+    "weight": "400",
+    "style": "normal",
+    "libass": "Gochi Hand",
+    "licence": "OFL-1.1",
+    "licence_file": "GochiHand-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/gochihand"
+  },
+  "alfa-slab": {
+    "file": "AlfaSlabOne-Regular.ttf",
+    "family": "Alfa Slab One",
+    "weight": "400",
+    "style": "normal",
+    "libass": "Alfa Slab One",
+    "licence": "OFL-1.1",
+    "licence_file": "AlfaSlabOne-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/alfaslabone"
+  },
+  "abril": {
+    "file": "AbrilFatface-Regular.ttf",
+    "family": "Abril Fatface",
+    "weight": "400",
+    "style": "normal",
+    "libass": "Abril Fatface",
+    "licence": "OFL-1.1",
+    "licence_file": "AbrilFatface-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/abrilfatface"
+  },
+  "sofia-xcond": {
+    "file": "SofiaSansExtraCondensed-Black.ttf",
+    "family": "Sofia Sans Extra Condensed",
+    "weight": "900",
+    "style": "normal",
+    "libass": "Sofia Sans Extra Condensed Black",
+    "licence": "OFL-1.1",
+    "licence_file": "SofiaSansExtraCondensed-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/sofiasansextracondensed"
+  },
+  "sofia-cond": {
+    "file": "SofiaSansCondensed-Bold.ttf",
+    "family": "Sofia Sans Condensed",
+    "weight": "700",
+    "style": "normal",
+    "libass": "Sofia Sans Condensed",
+    "licence": "OFL-1.1",
+    "licence_file": "SofiaSansCondensed-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/sofiasanscondensed"
+  },
+  "dela-gothic": {
+    "file": "DelaGothicOne-Regular.ttf",
+    "family": "Dela Gothic One",
+    "weight": "400",
+    "style": "normal",
+    "libass": "Dela Gothic One",
+    "licence": "OFL-1.1",
+    "licence_file": "DelaGothicOne-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/delagothicone"
+  },
+  "bangers": {
+    "file": "Bangers-Regular.ttf",
+    "family": "Bangers",
+    "weight": "400",
+    "style": "normal",
+    "libass": "Bangers",
+    "licence": "OFL-1.1",
+    "licence_file": "Bangers-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/bangers"
+  },
+  "jost-300": {
+    "file": "Jost-Light.ttf",
+    "family": "Jost",
+    "weight": "300",
+    "style": "normal",
+    "libass": "Jost Light",
+    "licence": "OFL-1.1",
+    "licence_file": "Jost-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/jost"
+  },
+  "jost-400": {
+    "file": "Jost-Regular.ttf",
+    "family": "Jost",
+    "weight": "400",
+    "style": "normal",
+    "libass": "Jost",
+    "licence": "OFL-1.1",
+    "licence_file": "Jost-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/jost"
+  },
+  "garamond-italic": {
+    "file": "EBGaramond-MediumItalic.ttf",
+    "family": "EB Garamond",
+    "weight": "500",
+    "style": "italic",
+    "libass": "EB Garamond Medium",
+    "licence": "OFL-1.1",
+    "licence_file": "EBGaramond-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/ebgaramond"
+  },
+  "courier-prime": {
+    "file": "CourierPrime-Regular.ttf",
+    "family": "Courier Prime",
+    "weight": "400",
+    "style": "normal",
+    "libass": "Courier Prime",
+    "licence": "OFL-1.1",
+    "licence_file": "CourierPrime-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/courierprime"
+  },
+  "courier-prime-bold": {
+    "file": "CourierPrime-Bold.ttf",
+    "family": "Courier Prime",
+    "weight": "700",
+    "style": "normal",
+    "libass": "Courier Prime",
+    "licence": "OFL-1.1",
+    "licence_file": "CourierPrime-OFL.txt",
+    "source": "https://github.com/google/fonts/tree/main/ofl/courierprime"
+  }
+}

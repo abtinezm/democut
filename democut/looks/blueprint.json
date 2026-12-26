@@ -1,0 +1,254 @@
+{
+  "order": 6,
+  "slug": "blueprint",
+  "name": "Blueprint",
+  "tone": "Technique, ingénieur. On démonte l'outil et on cote chaque pièce.",
+  "tone_en": "Technical. The tool taken apart, every piece with its dimensions.",
+  "description": "A technical drawing: the tool taken apart, with its real dimensions.",
+  "palette": {
+    "bg": "#0F3CB0",
+    "ink": "#FFFFFF",
+    "line": "#FFFFFF",
+    "grid": "#3A62CC",
+    "accent": "#FFE066",
+    "caption_plate": "#FFFFFF",
+    "caption_ink": "#0B2E8C",
+    "caption_active_bg": "#FFE066",
+    "caption_active_ink": "#0B2E8C"
+  },
+  "knobs": {
+    "base": {
+      "type": "choice",
+      "label": "Tirage",
+      "label_en": "Print",
+      "default": "cobalt",
+      "options": {
+        "cobalt": {
+          "label": "Bleu cobalt",
+          "label_en": "Cobalt blue"
+        },
+        "diazo": {
+          "label": "Blanc, traits bleus",
+          "label_en": "White, blue lines",
+          "set": {
+            "bg": "#F2F5FA",
+            "ink": "#1239A6",
+            "line": "#1239A6",
+            "grid": "#C9D5EE",
+            "accent": "#D93A1C",
+            "caption_plate": "#1239A6",
+            "caption_ink": "#FFFFFF",
+            "caption_active_bg": "#FFD84D",
+            "caption_active_ink": "#0B2E8C"
+          }
+        },
+        "sepia": {
+          "label": "Sépia Van Dyke",
+          "label_en": "Van Dyke sepia",
+          "set": {
+            "bg": "#4A2A1C",
+            "ink": "#FFF3E0",
+            "line": "#FFF3E0",
+            "grid": "#6E4735",
+            "accent": "#FFC46B",
+            "caption_plate": "#FFF3E0",
+            "caption_ink": "#4A2A1C",
+            "caption_active_bg": "#FFC46B",
+            "caption_active_ink": "#3A1E12"
+          }
+        }
+      }
+    },
+    "grid_strength": {
+      "type": "range",
+      "label": "Grille",
+      "label_en": "Grid",
+      "min": 0.3,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.8
+    },
+    "stroke": {
+      "type": "range",
+      "label": "Épaisseur des traits",
+      "label_en": "Line weight",
+      "min": 4,
+      "max": 8,
+      "step": 1,
+      "default": 6
+    },
+    "energy": {
+      "type": "range",
+      "label": "Vitesse de tracé",
+      "label_en": "Drawing speed",
+      "min": 0.7,
+      "max": 1.3,
+      "step": 0.1,
+      "default": 1,
+      "motion_only": true
+    },
+    "stickers": {
+      "type": "range",
+      "label": "Tampons par scène",
+      "label_en": "Stamps per scene",
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "default": 1
+    }
+  },
+  "contrast": [
+    [
+      "caption_ink",
+      "caption_plate",
+      7
+    ],
+    [
+      "caption_active_ink",
+      "caption_active_bg",
+      4.5
+    ],
+    [
+      "ink",
+      "bg",
+      7
+    ],
+    [
+      "accent",
+      "bg",
+      4
+    ]
+  ],
+  "fixed": [
+    "one line colour plus one marker colour",
+    "no shadow, no filled illustration",
+    "every dimension is true",
+    "title block on each sheet"
+  ],
+  "motifs": [
+    "dimension lines carrying real pixel sizes",
+    "detail circle at a stated scale",
+    "title block",
+    "isometric extrusion with hatching"
+  ],
+  "variant": {
+    "label": "tirage = blanc, traits bleus",
+    "set": {
+      "base": "diazo"
+    }
+  },
+  "engine": {
+    "type": {
+      "title": "saira",
+      "accent": "saira",
+      "label": "b612-mono-bold",
+      "caption": "saira",
+      "mono": "mono",
+      "mono_bold": "mono_bold"
+    },
+    "colours": {
+      "background": "bg",
+      "surface": "bg",
+      "border": "line",
+      "accent": "accent",
+      "alert": "accent",
+      "text": "ink",
+      "muted": "ink",
+      "terminal_background": "bg",
+      "terminal_text": "ink",
+      "terminal_command": "ink",
+      "terminal_prompt": "accent",
+      "terminal_result": "caption_active_bg",
+      "terminal_result_ink": "caption_active_ink",
+      "mask": "caption_plate",
+      "mask_hatch": "caption_ink"
+    },
+    "tones": {
+      "ink": {
+        "ground": "bg",
+        "ink": "ink",
+        "mark": "line",
+        "word": "accent",
+        "highlight": {
+          "ground": "caption_plate",
+          "ink": "caption_ink"
+        },
+        "cut": "accent"
+      },
+      "paper": {
+        "ground": "bg",
+        "ink": "ink",
+        "mark": "line",
+        "word": "accent",
+        "highlight": {
+          "ground": "caption_plate",
+          "ink": "caption_ink"
+        },
+        "cut": "accent"
+      },
+      "volt": {
+        "ground": "caption_active_bg",
+        "ink": "caption_active_ink",
+        "mark": "caption_active_ink",
+        "word": "caption_active_ink",
+        "highlight": {
+          "ground": "caption_plate",
+          "ink": "caption_ink"
+        },
+        "cut": "caption_active_ink"
+      },
+      "tomato": {
+        "ground": "caption_plate",
+        "ink": "caption_ink",
+        "mark": "caption_ink",
+        "word": "caption_ink",
+        "highlight": {
+          "ground": "caption_active_bg",
+          "ink": "caption_active_ink"
+        },
+        "cut": "caption_ink"
+      }
+    },
+    "caption": {
+      "size": 108,
+      "min_size": 78,
+      "max_chars": 20,
+      "word_padding": 0.12,
+      "word_gap": 0.08,
+      "style": "surligne"
+    },
+    "title": {
+      "size": 180,
+      "min_size": 84,
+      "leading": 1.02
+    },
+    "terminal": {
+      "advance": 0.65,
+      "min": 38,
+      "max": 86
+    },
+    "grounds": {
+      "stage": [
+        "ink"
+      ],
+      "title": "ink",
+      "cta": "ink"
+    },
+    "tint": [
+      "accent",
+      "caption_active_bg"
+    ],
+    "transitions": [
+      "detail-zoom",
+      "sheet-slide"
+    ],
+    "sfx": "drafting",
+    "tracking": -0.01,
+    "reach": {
+      "title": {"hold": "ink", "edge": [0.05, 0.05, 0.05, 0.05], "turn": [0]},
+      "card": {"edge": [0, 0, 0, 0], "turn": 0},
+      "sticker": {"edge": 0, "turn": 1}
+    },
+    "flat": {"align": "left"}
+  }
+}

@@ -1,0 +1,137 @@
+{
+  "version": 1,
+  "project": "exemple-app-capture",
+  "language": "fr",
+  "preset": "democut",
+  "source_label": "DÉMO SYNTHÉTIQUE - PAS UNE VRAIE APP",
+  "voice": {"name": "javert", "rate": 185, "engine": "auto"},
+  "post": {
+    "captions": [
+      "Ton app est belle, mais sur un téléphone personne ne la lit. Même rush, autre cadrage. (App fictive, voix de synthèse.)",
+      "Le même écran deux fois : filmé de loin, puis cadré pour être lu. Le compte reste masqué du début à la fin.",
+      "Une capture, un plan, une vidéo verticale. Tu montrerais quel écran de ton app en premier ?"
+    ],
+    "hashtags": ["#dev", "#saas", "#indiehacker", "#uxdesign", "#democut"],
+    "pinned_comment": "Quel écran de ton app mérite sa vidéo ? Dis-le ici. Le lien est en bio."
+  },
+
+  "_comment": [
+    "Subject type 1 from BRIEF.md: a screen capture of a web/desktop app.",
+    "No real app and no screen recorder exist here, so the rush is the",
+    "'petit outil local' BRIEF.md allows: tools/make_demo_app.py draws a",
+    "fake task-list UI with FFmpeg and stamps it as synthetic. The focus,",
+    "mask and click coordinates below are that script's pixel constants.",
+    "The hook is a real before/after of the same frame: the rush as the",
+    "recorder handed it over, and the same moment framed by DemoCut.",
+    "The 'saisie' scene keeps the top bar in shot on purpose -- a focus",
+    "tight on the task list would crop the masked account chip out of frame",
+    "and there would be nothing left to prove the mask works."
+  ],
+
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "split",
+      "headline": "Ton app, enfin *lisible*",
+      "min_duration": 1.6,
+      "max_duration": 1.95,
+      "tail": 0.1,
+      "panels": [
+        {
+          "source": "../../rushes/app-session.mp4",
+          "at": "00:00:06.800",
+          "label": "AVANT",
+          "fit": "contain"
+        },
+        {
+          "source": "../../rushes/app-session.mp4",
+          "at": "00:00:06.800",
+          "label": "APRÈS",
+          "fit": "fill",
+          "focus": {"x": 404, "y": 312, "w": 672, "h": 230}
+        }
+      ],
+      "voice": "Même écran. Enfin lisible.",
+      "evidence": "both panels are frame 00:00:06.8 of rushes/app-session.mp4, the same pixels framed two ways"
+    },
+    {
+      "id": "saisie",
+      "type": "capture",
+      "source": "../../rushes/app-session.mp4",
+      "in": "00:00:00.300",
+      "out": "00:00:05.700",
+      "focus": {"x": 410, "y": 10, "w": 660, "h": 533},
+      "masks": [{"x": 696, "y": 16, "w": 368, "h": 64}],
+      "clicks": [{"at": 0.8, "x": 700, "y": 256}, {"at": 2.8, "x": 984, "y": 258}],
+      "emoji": [{"name": "eyes", "at": 1.9, "for": 1.2}],
+      "voice": "On tape une tâche, on l'ajoute, et elle rejoint la liste. Et le compte, en haut ? Masqué, partout.",
+      "evidence": "rush 00:00:00.3-00:00:05.7, tools/make_demo_app.py; the clicks are its T_FOCUS and T_ADD; mask covers the fake account chip"
+    },
+    {
+      "id": "resultat",
+      "type": "capture",
+      "source": "../../rushes/app-session.mp4",
+      "in": "00:00:04.800",
+      "out": "00:00:10.800",
+      "focus": {"x": 410, "y": 192, "w": 660, "h": 575},
+      "clicks": [{"at": 1.2, "x": 470, "y": 375}],
+      "masks": [{"x": 696, "y": 16, "w": 368, "h": 64}],
+      "sticker": [{"text": "COCHÉ !", "at": 1.6, "for": 1.1}],
+      "web_image": {"query": "old television set", "pick": "openverse:a8d82d7f-1b04-4b12-82f8-329efe0a61b6",
+                    "mode": "insert", "align": "left", "text": "TROP LOIN", "at": 2.8, "for": 1.0},
+      "emoji": [{"name": "mind-blown", "at": 4.1}],
+      "voice": "Un clic, et c'est coché. Terminé, l'écran filmé de loin. Là, on lit tout, même sur un téléphone.",
+      "evidence": "rush 00:00:04.8-00:00:10.8, tools/make_demo_app.py (checkbox toggles at t=6.0s)"
+    },
+    {
+      "id": "sortie",
+      "type": "terminal",
+      "lines": [
+        {"text": "democut render plan.json", "kind": "command", "at": 0.0},
+        {"text": "final.mp4   1080x1920", "kind": "result", "at": 1.0},
+        {"text": "captions.srt   cover.png", "at": 1.5},
+        {"text": "qa.json", "at": 2.0}
+      ],
+      "sticker": [{"text": "1 COMMANDE", "at": 0.9}],
+      "emoji": [{"name": "clap", "at": 2.7, "for": 2.4, "slot": "bottom-right"}],
+      "voice": "Une seule commande, et tout sort. La vidéo, les sous-titres, la couverture, et le rapport de contrôle.",
+      "evidence": "democut/render.py DELIVERABLES, verified by the deliverables check in qa.json; the prompt is abridged, the full form is `python -m democut render edit-plan.json`"
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "title": "Ta démo, en *vertical*",
+      "subtitle": "python -m democut render edit-plan.json",
+      "emoji": [{"name": "rocket", "at": 2.0, "for": 6}],
+      "voice": "À toi. Une capture, un plan, et ta vidéo est prête à poster.",
+      "evidence": "framing, no factual claim"
+    }
+  ],
+
+  "hook_variants": [
+    {
+      "id": "probleme",
+      "type": "title",
+      "title": "Marre de filmer ton écran ?",
+      "voice": "Ton écran filmé, personne ne le lit.",
+      "tail": 0.1,
+      "evidence": "framing, no factual claim"
+    },
+    {
+      "id": "annonce",
+      "type": "title",
+      "title": "Une capture d'app en TikTok",
+      "voice": "Ta capture, en vertical.",
+      "tail": 0.1,
+      "evidence": "framing, no factual claim"
+    },
+    {
+      "id": "contraste",
+      "type": "title",
+      "title": "Un écran filmé, une app montée",
+      "voice": "Même rush, autre cadre.",
+      "tail": 0.1,
+      "evidence": "framing, no factual claim"
+    }
+  ]
+}

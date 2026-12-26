@@ -1,0 +1,67 @@
+{
+  "order": 11,
+  "slug": "salle-de-montage",
+  "name": "Salle de montage",
+  "tone": "Cabine de montage : encre, papier, volt, repères de coupe et tampons.",
+  "tone_en": "The cutting room: ink, paper, volt, crop marks and stamps.",
+  "description": "The house look: ink, paper and volt, crop marks, timecode, hard cuts, die-cut stamps. See docs/IDENTITY.md.",
+  "palette": {"ink": "#0D0D0F", "paper": "#F3EFE6", "accent": "#C8FF2E", "alert": "#FF4D2E", "surface": "#1A1A1F"},
+  "knobs": {
+    "accent": {
+      "type": "choice",
+      "label": "Accent", "label_en": "Accent",
+      "default": "volt",
+      "custom": "hex",
+      "options": {
+        "volt": {"label": "Volt", "label_en": "Volt"},
+        "signal": {"label": "Signal", "label_en": "Signal", "set": {"accent": "#2EE6FF"}},
+        "uv": {"label": "Uv", "label_en": "Uv", "set": {"accent": "#B78CFF"}},
+        "flash": {"label": "Flash", "label_en": "Flash", "set": {"accent": "#FF6BC4"}},
+        "orange": {"label": "Orange", "label_en": "Orange", "set": {"accent": "#FF9A1F"}},
+        "mint": {"label": "Mint", "label_en": "Mint", "set": {"accent": "#4DFFB0"}},
+        "sun": {"label": "Sun", "label_en": "Sun", "set": {"accent": "#FFDD2E"}},
+        "ice": {"label": "Ice", "label_en": "Ice", "set": {"accent": "#8FD0FF"}}
+      }
+    },
+    "base": {
+      "type": "choice",
+      "label": "Base", "label_en": "Ground",
+      "default": "ink",
+      "options": {"ink": {"label": "Encre", "label_en": "Ink"}, "paper": {"label": "Papier", "label_en": "Paper"}}
+    },
+    "type": {
+      "type": "choice",
+      "label": "Typographie", "label_en": "Typefaces",
+      "default": "maison",
+      "options": {"maison": {"label": "Maison", "label_en": "House"}, "brut": {"label": "Brut", "label_en": "Raw"}, "editorial": {"label": "Éditorial", "label_en": "Editorial"}}
+    },
+    "energy": {
+      "type": "choice",
+      "label": "Énergie", "label_en": "Energy",
+      "default": "normal",
+      "motion_only": true,
+      "options": {"calme": {"label": "Calme", "label_en": "Calm"}, "normal": {"label": "Normale", "label_en": "Normal"}, "punchy": {"label": "Punchy", "label_en": "Punchy"}}
+    },
+    "captions": {
+      "type": "choice",
+      "label": "Sous-titres", "label_en": "Captions",
+      "default": "surligne",
+      "options": {
+        "surligne": {"label": "Surligné", "label_en": "Marked"},
+        "souligne": {"label": "Souligné", "label_en": "Underlined"},
+        "couleur": {"label": "Couleur", "label_en": "Coloured"}
+      }
+    },
+    "stickers": {
+      "type": "choice",
+      "label": "Stickers", "label_en": "Stickers",
+      "default": "beaucoup",
+      "options": {"off": {"label": "Aucun", "label_en": "None"}, "peu": {"label": "Peu", "label_en": "A few"}, "beaucoup": {"label": "Beaucoup", "label_en": "Plenty"}}
+    },
+    "grain": {"type": "range", "label": "Grain", "label_en": "Grain", "min": 0, "max": 0.12, "step": 0.01, "default": 0.05}
+  },
+  "contrast": [["paper", "ink", 7], ["accent", "ink", 7], ["ink", "accent", 4.5], ["ink", "alert", 4.5]],
+  "fixed": ["crop marks and timecode", "the diagonal cut through the logo's C", "no gradient, no glass, no blur"],
+  "motifs": ["crop marks", "timecode and REC", "film perforations", "die-cut stamps", "the diagonal cut"],
+  "variant": {"label": "accent = uv, base = papier", "set": {"accent": "uv", "base": "paper"}}
+}

@@ -1,0 +1,21 @@
+# Normalise line endings so a checkout behaves the same on Windows and Unix.
+* text=auto eol=lf
+
+# Windows-only scripts keep CRLF.
+*.ps1 text eol=crlf
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Subtitles are consumed by FFmpeg and by players: never translate them.
+*.srt text eol=lf
+*.ass text eol=lf
+
+# Binary assets, never diffed or converted.
+*.ttf binary
+*.otf binary
+*.mp4 binary
+*.mov binary
+*.wav binary
+*.aiff binary
+*.png binary
+*.jpg binary

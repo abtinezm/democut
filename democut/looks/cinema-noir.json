@@ -1,0 +1,254 @@
+{
+  "order": 10,
+  "slug": "cinema-noir",
+  "name": "Cinéma Noir",
+  "tone": "Cinématographique, calme. Un terminal filmé comme un personnage.",
+  "tone_en": "Cinematic and quiet. A terminal filmed like a character.",
+  "description": "Letterbox, one light through the blinds, two hues; a terminal filmed as a character.",
+  "palette": {
+    "bg": "#05090A",
+    "shadow": "#0B2226",
+    "mid": "#1F5A5E",
+    "ink": "#F6EBD6",
+    "accent": "#F0A848",
+    "bar": "#000000",
+    "caption_plate": "#05090A",
+    "caption_ink": "#FBF3E3",
+    "caption_active": "#F7B65A"
+  },
+  "knobs": {
+    "grade": {
+      "type": "choice",
+      "label": "Étalonnage",
+      "label_en": "Grade",
+      "default": "ambre",
+      "options": {
+        "ambre": {
+          "label": "Ambre et bleu canard",
+          "label_en": "Amber and teal"
+        },
+        "argent": {
+          "label": "Noir et blanc argentique",
+          "label_en": "Silver black and white",
+          "set": {
+            "bg": "#070707",
+            "shadow": "#1B1B1B",
+            "mid": "#585858",
+            "ink": "#F2F2F0",
+            "accent": "#E9E6DF",
+            "caption_plate": "#070707",
+            "caption_ink": "#C9C9C6",
+            "caption_active": "#FFFFFF"
+          }
+        },
+        "rouge": {
+          "label": "Rouge labo photo",
+          "label_en": "Darkroom red",
+          "set": {
+            "bg": "#0A0304",
+            "shadow": "#2A0A0C",
+            "mid": "#6E1A1C",
+            "ink": "#FFE9DF",
+            "accent": "#FF6A4D",
+            "caption_plate": "#0A0304",
+            "caption_ink": "#FFF1EA",
+            "caption_active": "#FF8A6E"
+          }
+        }
+      }
+    },
+    "bars": {
+      "type": "range",
+      "label": "Bandes noires (px en haut)",
+      "label_en": "Black bars (px at the top)",
+      "min": 120,
+      "max": 220,
+      "step": 10,
+      "default": 210
+    },
+    "grain": {
+      "type": "range",
+      "label": "Grain",
+      "label_en": "Grain",
+      "min": 0.1,
+      "max": 0.5,
+      "step": 0.05,
+      "default": 0.3
+    },
+    "blinds": {
+      "type": "range",
+      "label": "Lumière des stores",
+      "label_en": "Light through the blinds",
+      "min": 0.2,
+      "max": 1,
+      "step": 0.1,
+      "default": 0.8
+    },
+    "energy": {
+      "type": "range",
+      "label": "Lenteur",
+      "label_en": "Pace",
+      "min": 0.4,
+      "max": 0.8,
+      "step": 0.1,
+      "default": 0.6,
+      "motion_only": true
+    },
+    "stickers": {
+      "type": "range",
+      "label": "Cartons par scène",
+      "label_en": "Title cards per scene",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "default": 1
+    }
+  },
+  "contrast": [
+    [
+      "caption_ink",
+      "caption_plate",
+      7
+    ],
+    [
+      "caption_active",
+      "caption_plate",
+      7
+    ],
+    [
+      "ink",
+      "bg",
+      7
+    ]
+  ],
+  "fixed": [
+    "one light source per shot",
+    "two hues: key and shadow",
+    "letterbox",
+    "no bounce, no shake, no pop"
+  ],
+  "motifs": [
+    "letterbox bars that match the TikTok safe zones",
+    "venetian blind light",
+    "one glowing screen in a dark room",
+    "film grain and halation"
+  ],
+  "variant": {
+    "label": "étalonnage = noir et blanc argentique, grain 0,45",
+    "set": {
+      "grade": "argent",
+      "grain": 0.45
+    }
+  },
+  "engine": {
+    "type": {
+      "title": "jost-300",
+      "accent": "jost-300",
+      "label": "jost-400",
+      "caption": "jost-400",
+      "serif": "garamond-italic",
+      "mono": "courier-prime",
+      "mono_bold": "courier-prime-bold"
+    },
+    "colours": {
+      "background": "bg",
+      "surface": "shadow",
+      "border": "mid",
+      "accent": "accent",
+      "alert": "accent",
+      "text": "ink",
+      "muted": "ink",
+      "terminal_background": "shadow",
+      "terminal_text": "ink",
+      "terminal_command": "ink",
+      "terminal_prompt": "accent",
+      "terminal_result": "accent",
+      "terminal_result_ink": "bg",
+      "mask": "bg",
+      "mask_hatch": "mid"
+    },
+    "tones": {
+      "ink": {
+        "ground": "bg",
+        "ink": "ink",
+        "mark": "accent",
+        "word": "accent",
+        "highlight": {
+          "ground": "accent",
+          "ink": "bg"
+        },
+        "cut": "accent"
+      },
+      "paper": {
+        "ground": "shadow",
+        "ink": "ink",
+        "mark": "accent",
+        "word": "accent",
+        "highlight": {
+          "ground": "accent",
+          "ink": "bg"
+        },
+        "cut": "accent"
+      },
+      "volt": {
+        "ground": "accent",
+        "ink": "bg",
+        "mark": "bg",
+        "word": "bg",
+        "highlight": {
+          "ground": "bg",
+          "ink": "ink"
+        },
+        "cut": "bg"
+      },
+      "tomato": {
+        "ground": "shadow",
+        "ink": "ink",
+        "mark": "ink",
+        "word": "ink",
+        "highlight": {
+          "ground": "accent",
+          "ink": "bg"
+        },
+        "cut": "accent"
+      }
+    },
+    "caption": {
+      "size": 88,
+      "min_size": 72,
+      "max_chars": 26,
+      "word_padding": 0.02,
+      "word_gap": 0.2,
+      "style": "couleur"
+    },
+    "title": {
+      "size": 170,
+      "min_size": 84,
+      "leading": 1.12
+    },
+    "grounds": {
+      "stage": [
+        "ink"
+      ],
+      "title": "ink",
+      "cta": "ink"
+    },
+    "tint": [
+      "accent",
+      "caption_active"
+    ],
+    "transitions": [
+      "dissolve",
+      "letterbox"
+    ],
+    "sfx": "projector",
+    "tracking": 0,
+    "upper": true,
+    "reach": {
+      "title": {"hold": "ink", "edge": [0.05, 0.05, 0.05, 0.05], "turn": [0]},
+      "card": {"edge": [24, 24, 24, 24], "turn": 0},
+      "sticker": {"edge": 0, "turn": 0}
+    },
+    "flat": {"align": "center"}
+  }
+}

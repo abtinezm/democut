@@ -1,0 +1,290 @@
+{
+  "order": 2,
+  "slug": "swiss-brutal",
+  "name": "Swiss Brutal",
+  "tone": "Sérieux, design. Un chiffre vrai, énorme, et rien autour.",
+  "tone_en": "Serious design. One true number, huge, and nothing around it.",
+  "description": "One true number, enormous, on a hard grid; no shadow, no radius, no easing.",
+  "palette": {
+    "bg": "#FFFFFF",
+    "ink": "#0A0A0A",
+    "accent": "#EE1C0E",
+    "on_accent": "#FFFFFF",
+    "rule": "#0A0A0A",
+    "footer": "#0A0A0A",
+    "caption_plate": "#FFFFFF",
+    "caption_ink": "#0A0A0A",
+    "caption_active": "#DB1609"
+  },
+  "knobs": {
+    "accent": {
+      "type": "choice",
+      "label": "Couleur signal",
+      "label_en": "Signal colour",
+      "default": "rouge",
+      "options": {
+        "rouge": {
+          "label": "Rouge signal",
+          "label_en": "Signal red"
+        },
+        "bleu": {
+          "label": "Bleu primaire",
+          "label_en": "Primary blue",
+          "set": {
+            "accent": "#0A3CFF",
+            "caption_active": "#0A3CFF"
+          },
+          "when": {
+            "base=noir": {
+              "accent": "#2B5BFF",
+              "caption_active": "#7E9BFF"
+            }
+          }
+        },
+        "vert": {
+          "label": "Vert signalisation",
+          "label_en": "Road-sign green",
+          "set": {
+            "accent": "#007A3D",
+            "caption_active": "#007A3D"
+          },
+          "when": {
+            "base=noir": {
+              "accent": "#008A46",
+              "caption_active": "#21C06E"
+            }
+          }
+        }
+      }
+    },
+    "base": {
+      "type": "choice",
+      "label": "Fond",
+      "label_en": "Ground",
+      "default": "blanc",
+      "options": {
+        "blanc": {
+          "label": "Blanc",
+          "label_en": "White"
+        },
+        "noir": {
+          "label": "Noir",
+          "label_en": "Black",
+          "set": {
+            "bg": "#0A0A0A",
+            "ink": "#FFFFFF",
+            "rule": "#FFFFFF",
+            "footer": "#EE1C0E",
+            "caption_plate": "#0A0A0A",
+            "caption_ink": "#FFFFFF",
+            "caption_active": "#FF4A3D"
+          },
+          "when": {
+            "accent=bleu": {
+              "footer": "#0A3CFF",
+              "caption_active": "#7C9BFF"
+            },
+            "accent=vert": {
+              "footer": "#007A3D",
+              "caption_active": "#2FD47F"
+            }
+          }
+        }
+      }
+    },
+    "proof": {
+      "type": "choice",
+      "label": "Capture",
+      "label_en": "Capture",
+      "default": "gris",
+      "options": {
+        "gris": {
+          "label": "En gris, le signal reste seul",
+          "label_en": "In grey, only the signal is left"
+        },
+        "origine": {
+          "label": "Couleurs du produit",
+          "label_en": "The product's own colours"
+        }
+      }
+    },
+    "numeral": {
+      "type": "range",
+      "label": "Taille du chiffre",
+      "label_en": "Size of the numeral",
+      "min": 0.7,
+      "max": 1.1,
+      "step": 0.05,
+      "default": 1
+    },
+    "energy": {
+      "type": "range",
+      "label": "Cadence des coupes",
+      "label_en": "Pace of the cuts",
+      "min": 0.8,
+      "max": 1.2,
+      "step": 0.1,
+      "default": 1,
+      "motion_only": true
+    },
+    "stickers": {
+      "type": "range",
+      "label": "Bloc signal par scène",
+      "label_en": "Signal block per scene",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "default": 1
+    }
+  },
+  "contrast": [
+    [
+      "caption_ink",
+      "caption_plate",
+      7
+    ],
+    [
+      "caption_active",
+      "caption_plate",
+      4.5
+    ],
+    [
+      "on_accent",
+      "accent",
+      4
+    ]
+  ],
+  "fixed": [
+    "one family, two weights",
+    "one signal colour",
+    "everything on the 6 column grid, 0 degree",
+    "no shadow, radius, grain or easing",
+    "the numeral is a number visible in the demo"
+  ],
+  "motifs": [
+    "one real number cropped by the frame",
+    "6 column grid",
+    "12 px rules",
+    "section index"
+  ],
+  "variant": {
+    "label": "fond = noir, signal = rouge",
+    "set": {
+      "base": "noir"
+    }
+  },
+  "engine": {
+    "type": {
+      "title": "inter-tight-800",
+      "accent": "inter-tight-800",
+      "label": "inter-tight-800",
+      "caption": "inter-tight-800",
+      "mono": "mono",
+      "mono_bold": "mono_bold",
+      "text": "inter-tight-500"
+    },
+    "colours": {
+      "background": "bg",
+      "surface": "bg",
+      "border": "rule",
+      "accent": "accent",
+      "alert": "accent",
+      "text": "ink",
+      "muted": "ink",
+      "terminal_background": [
+        "bg",
+        "ink",
+        0.06
+      ],
+      "terminal_text": "ink",
+      "terminal_command": "ink",
+      "terminal_prompt": "caption_active",
+      "terminal_result": "accent",
+      "terminal_result_ink": "on_accent",
+      "mask": "ink",
+      "mask_hatch": "bg"
+    },
+    "tones": {
+      "ink": {
+        "ground": "bg",
+        "ink": "ink",
+        "mark": "accent",
+        "word": "caption_active",
+        "highlight": {
+          "ground": "accent",
+          "ink": "on_accent"
+        },
+        "cut": "accent"
+      },
+      "paper": {
+        "ground": "bg",
+        "ink": "ink",
+        "mark": "accent",
+        "word": "caption_active",
+        "highlight": {
+          "ground": "accent",
+          "ink": "on_accent"
+        },
+        "cut": "accent"
+      },
+      "volt": {
+        "ground": "accent",
+        "ink": "on_accent",
+        "mark": "on_accent",
+        "word": "on_accent",
+        "highlight": {
+          "ground": "ink",
+          "ink": "bg"
+        },
+        "cut": "on_accent"
+      },
+      "tomato": {
+        "ground": "ink",
+        "ink": "bg",
+        "mark": "bg",
+        "word": "bg",
+        "highlight": {
+          "ground": "accent",
+          "ink": "on_accent"
+        },
+        "cut": "bg"
+      }
+    },
+    "caption": {
+      "size": 124,
+      "min_size": 84,
+      "max_chars": 20,
+      "word_padding": 0.02,
+      "word_gap": 0.2,
+      "style": "couleur"
+    },
+    "title": {
+      "size": 200,
+      "min_size": 84,
+      "leading": 0.94
+    },
+    "grounds": {
+      "stage": [
+        "ink"
+      ],
+      "title": "ink",
+      "cta": "volt"
+    },
+    "tint": [
+      "accent",
+      "caption_active"
+    ],
+    "transitions": [
+      "hard-cut",
+      "column-shift"
+    ],
+    "sfx": "dry",
+    "tracking": -0.045,
+    "reach": {
+      "title": {"hold": "content", "edge": [0, 0, 0, 0], "turn": [0]},
+      "card": {"edge": [0, 0, 0, 0], "turn": 0},
+      "sticker": {"edge": 0, "turn": 0}
+    },
+    "flat": {"align": "left"}
+  }
+}

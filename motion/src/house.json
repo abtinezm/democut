@@ -1,0 +1,110 @@
+{
+  "name": "democut",
+  "accentFill": "#C8FF2E",
+  "accentText": "#C8FF2E",
+  "alert": "#FF4D2E",
+  "background": "#0D0D0F",
+  "surface": "#1A1A1F",
+  "border": "#2A2A31",
+  "text": "#F3EFE6",
+  "muted": "#8A8A93",
+  "grain": 0.05,
+  "energy": 1.0,
+  "terminalBackground": "#1A1A1F",
+  "terminalText": "#C9C6BE",
+  "terminalCommand": "#F3EFE6",
+  "terminalResult": {
+    "ground": "#C8FF2E",
+    "ink": "#0D0D0F"
+  },
+  "mask": "#2A2A31",
+  "maskHatch": "#8A8A93",
+  "tones": {
+    "ink": {
+      "ground": "#0D0D0F",
+      "ink": "#F3EFE6",
+      "mark": "#C8FF2E",
+      "highlight": {
+        "ground": "#C8FF2E",
+        "ink": "#0D0D0F"
+      },
+      "cut": "#C8FF2E",
+      "word": "#C8FF2E"
+    },
+    "paper": {
+      "ground": "#F3EFE6",
+      "ink": "#0D0D0F",
+      "mark": "#0D0D0F",
+      "highlight": {
+        "ground": "#C8FF2E",
+        "ink": "#0D0D0F"
+      },
+      "cut": "#F24020",
+      "word": "#415600"
+    },
+    "volt": {
+      "ground": "#C8FF2E",
+      "ink": "#0D0D0F",
+      "mark": "#0D0D0F",
+      "word": "#0D0D0F",
+      "highlight": {
+        "ground": "#0D0D0F",
+        "ink": "#F3EFE6"
+      },
+      "cut": "#EF3C1B"
+    },
+    "tomato": {
+      "ground": "#FF4D2E",
+      "ink": "#0D0D0F",
+      "mark": "#0D0D0F",
+      "word": "#0D0D0F",
+      "cut": "#314200",
+      "highlight": {
+        "ground": "#C8FF2E",
+        "ink": "#0D0D0F"
+      }
+    }
+  },
+  "fonts": {
+    "display": {
+      "family": "Bricolage Grotesque",
+      "weight": "800",
+      "style": "normal",
+      "file": "BricolageGrotesque96pt-ExtraBold.ttf"
+    },
+    "label": {
+      "family": "Bricolage Grotesque",
+      "weight": "700",
+      "style": "normal",
+      "file": "BricolageGrotesque-Bold.ttf"
+    },
+    "accent": {
+      "family": "Instrument Serif",
+      "weight": "400",
+      "style": "italic",
+      "file": "InstrumentSerif-Italic.ttf"
+    },
+    "mono": {
+      "family": "JetBrains Mono",
+      "weight": "400",
+      "style": "normal",
+      "file": "JetBrainsMono-Regular.ttf"
+    },
+    "mono_bold": {
+      "family": "JetBrains Mono",
+      "weight": "700",
+      "style": "normal",
+      "file": "JetBrainsMono-Bold.ttf"
+    }
+  },
+  "type": {
+    "title": {
+      "role": "display",
+      "scale": 1.0
+    },
+    "accent": {
+      "role": "accent",
+      "scale": 1.16
+    }
+  }
+}

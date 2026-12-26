@@ -1,0 +1,169 @@
+{
+  "version": 1,
+  "project": "cli-example",
+  "language": "en",
+  "preset": "democut",
+  "source_label": "REAL COMMAND - VERBATIM EXCERPTS",
+  "voice": {
+    "rate": 185,
+    "engine": "auto"
+  },
+  "post": {
+    "captions": [
+      "One command, nine tests. Here's what the terminal looks like on a phone.",
+      "Every line on screen comes from the real terminal, character for character. Nothing is replayed, nothing is invented.",
+      "The terminal isn't dead, it's badly filmed. Which command deserves its demo?"
+    ],
+    "hashtags": [
+      "#terminal",
+      "#cli",
+      "#dev",
+      "#python",
+      "#democut"
+    ],
+    "pinned_comment": "Paste your favourite command here: the next demo starts from the replies. Link in bio."
+  },
+  "_comment": [
+    "The English text of edit-plan.json, on the same evidence."
+  ],
+  "scenes": [
+    {
+      "id": "hook",
+      "type": "terminal",
+      "headline": "Your CLI is *invisible*",
+      "min_duration": 1.6,
+      "max_duration": 1.95,
+      "tail": 0.1,
+      "lines": [
+        {
+          "text": "python -m unittest tests.test_cache",
+          "kind": "command",
+          "at": 0.0
+        },
+        {
+          "text": "OK",
+          "at": 0.5,
+          "kind": "result"
+        }
+      ],
+      "sticker": [
+        {
+          "text": "ALL GREEN",
+          "at": 0.8,
+          "shape": "burst"
+        }
+      ],
+      "voice": "One command. Nine tests.",
+      "evidence": "examples/cli/cli-evidence.txt: exact excerpts of `python -m unittest tests.test_cache`"
+    },
+    {
+      "id": "tests",
+      "type": "terminal",
+      "lines": [
+        {
+          "text": "python -m unittest tests.test_cache",
+          "kind": "command",
+          "at": 0.0
+        },
+        {
+          "text": ".........",
+          "at": 1.0
+        },
+        {
+          "text": "Ran 9 tests in 0.005s",
+          "at": 1.7
+        },
+        {
+          "text": "OK",
+          "at": 2.4,
+          "kind": "result"
+        }
+      ],
+      "sticker": [
+        {
+          "text": "VERBATIM",
+          "at": 1.4
+        }
+      ],
+      "counter": {
+        "value": 9,
+        "label": "tests",
+        "at": 3.1,
+        "for": 2.2,
+        "source": "examples/cli/cli-evidence.txt"
+      },
+      "voice": "Each dot is a test. Read the last line to see if they all passed.",
+      "evidence": "examples/cli/cli-evidence.txt: exact excerpts of `python -m unittest tests.test_cache`"
+    },
+    {
+      "id": "statement",
+      "type": "title",
+      "title": "The terminal isn't *dead*",
+      "web_image": {
+        "query": "vintage computer terminal",
+        "pick": "openverse:9b85a188-6952-4d21-afe7-e8fe578153ac",
+        "mode": "background"
+      },
+      "sticker": [
+        {
+          "text": "BADLY FILMED",
+          "at": 1.9
+        }
+      ],
+      "voice": "They say the terminal is outdated. Mostly, it is unreadable once you film it.",
+      "evidence": "opinion, no factual claim; the photo is an illustration"
+    },
+    {
+      "id": "doctor",
+      "type": "terminal",
+      "lines": [
+        {
+          "text": "python -m democut doctor",
+          "kind": "command",
+          "at": 0.0
+        },
+        {
+          "text": "filters    : all required present",
+          "at": 1.0
+        },
+        {
+          "text": "presets    : democut, light, studio, terminal",
+          "at": 1.7
+        },
+        {
+          "text": "voice (fr) : engine chosen -> pocket",
+          "at": 2.4,
+          "kind": "result"
+        }
+      ],
+      "emoji": [
+        {
+          "name": "eyes",
+          "at": 2.2,
+          "for": 1.2
+        },
+        {
+          "name": "fire",
+          "at": 4.0
+        }
+      ],
+      "voice": "The filters, the styles, the voice. Each line lands on time, big enough for a phone.",
+      "evidence": "examples/cli/cli-evidence.txt: exact excerpts of `python -m democut doctor`"
+    },
+    {
+      "id": "cta",
+      "type": "cta",
+      "title": "Give your CLI a *close-up*",
+      "subtitle": "python -m democut render edit-plan.json",
+      "emoji": [
+        {
+          "name": "laptop",
+          "at": 2.2,
+          "for": 6
+        }
+      ],
+      "voice": "Copy your output into a plan. Run one command. And post a video people read without zooming.",
+      "evidence": "framing, no factual claim"
+    }
+  ]
+}

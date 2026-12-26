@@ -1,0 +1,264 @@
+{
+  "order": 7,
+  "slug": "scrapbook",
+  "name": "Scrapbook",
+  "tone": "Fun, perso. Un cahier d'écolier où tu colles ta première app.",
+  "tone_en": "Fun and personal. A school notebook where you glue your first app.",
+  "description": "A school notebook: taped photos, marker, cut-out letters at 12 frames a second.",
+  "palette": {
+    "shade": "#000000",
+    "bg": "#FBF8F0",
+    "line": "#8FA3D6",
+    "margin": "#F08A96",
+    "ink": "#1B1B22",
+    "accent": "#E8402F",
+    "accent2": "#2457C9",
+    "tape": "#F4CF4D",
+    "scrap": "#F6B8C4",
+    "caption_plate": "#FFFFFF",
+    "caption_ink": "#1B1B22",
+    "caption_active_bg": "#FFE14D",
+    "caption_active_ink": "#1B1B22"
+  },
+  "knobs": {
+    "page": {
+      "type": "choice",
+      "label": "Page",
+      "label_en": "Page",
+      "default": "cahier",
+      "options": {
+        "cahier": {
+          "label": "Cahier Séyès",
+          "label_en": "Ruled notebook"
+        },
+        "kraft": {
+          "label": "Kraft",
+          "label_en": "Kraft",
+          "set": {
+            "bg": "#C79F6E",
+            "line": "#C79F6E",
+            "margin": "#C79F6E",
+            "tape": "#F7F1E2",
+            "scrap": "#F2D6A0"
+          }
+        },
+        "nuit": {
+          "label": "Papier noir, craie",
+          "label_en": "Black paper, chalk",
+          "set": {
+            "bg": "#24262E",
+            "line": "#343743",
+            "margin": "#5A3A44",
+            "ink": "#FFFFFF",
+            "accent": "#FF7A66",
+            "accent2": "#8DB1FF"
+          }
+        }
+      }
+    },
+    "marker": {
+      "type": "choice",
+      "label": "Surligneur",
+      "label_en": "Highlighter",
+      "default": "jaune",
+      "options": {
+        "jaune": {
+          "label": "Jaune",
+          "label_en": "Yellow"
+        },
+        "rose": {
+          "label": "Rose",
+          "label_en": "Pink",
+          "set": {
+            "caption_active_bg": "#FF9EC4"
+          }
+        },
+        "vert": {
+          "label": "Menthe",
+          "label_en": "Mint",
+          "set": {
+            "caption_active_bg": "#8BE8B4"
+          }
+        }
+      }
+    },
+    "mess": {
+      "type": "range",
+      "label": "Désordre",
+      "label_en": "Mess",
+      "min": 0.3,
+      "max": 1.5,
+      "step": 0.1,
+      "default": 1
+    },
+    "energy": {
+      "type": "range",
+      "label": "Énergie",
+      "label_en": "Energy",
+      "min": 0.7,
+      "max": 1.3,
+      "step": 0.1,
+      "default": 1.1,
+      "motion_only": true
+    },
+    "stickers": {
+      "type": "range",
+      "label": "Stickers par scène",
+      "label_en": "Stickers per scene",
+      "min": 0,
+      "max": 4,
+      "step": 1,
+      "default": 1
+    }
+  },
+  "contrast": [
+    [
+      "caption_ink",
+      "caption_plate",
+      7
+    ],
+    [
+      "caption_active_ink",
+      "caption_active_bg",
+      7
+    ],
+    [
+      "ink",
+      "bg",
+      7
+    ]
+  ],
+  "fixed": [
+    "the capture is always a taped photo",
+    "torn edges, never a clean rectangle",
+    "one word per title in cut-out letters",
+    "stop-motion at 12 fps"
+  ],
+  "motifs": [
+    "Séyès ruled paper",
+    "polaroid around the capture",
+    "letters cut from magazines",
+    "marker arrows and scribbles"
+  ],
+  "variant": {
+    "label": "page = kraft, surligneur = rose, désordre 1,4",
+    "set": {
+      "page": "kraft",
+      "marker": "rose",
+      "mess": 1.4
+    }
+  },
+  "engine": {
+    "type": {
+      "title": "permanent-marker",
+      "accent": "alfa-slab",
+      "label": "permanent-marker",
+      "caption": "permanent-marker",
+      "hand": "gochi",
+      "cut1": "alfa-slab",
+      "cut2": "abril",
+      "mono": "mono",
+      "mono_bold": "mono_bold"
+    },
+    "colours": {
+      "background": "bg",
+      "surface": "caption_plate",
+      "border": "ink",
+      "accent": "accent",
+      "alert": "accent",
+      "text": "ink",
+      "muted": "ink",
+      "terminal_background": "caption_plate",
+      "terminal_text": "caption_ink",
+      "terminal_command": "caption_ink",
+      "terminal_prompt": "caption_ink",
+      "terminal_result": "caption_active_bg",
+      "terminal_result_ink": "caption_active_ink",
+      "mask": "caption_ink",
+      "mask_hatch": "caption_plate"
+    },
+    "tones": {
+      "ink": {
+        "ground": "bg",
+        "ink": "ink",
+        "mark": "accent",
+        "word": "ink",
+        "highlight": {
+          "ground": "caption_active_bg",
+          "ink": "caption_active_ink"
+        },
+        "cut": "ink"
+      },
+      "paper": {
+        "ground": "bg",
+        "ink": "ink",
+        "mark": "accent2",
+        "word": "ink",
+        "highlight": {
+          "ground": "caption_active_bg",
+          "ink": "caption_active_ink"
+        },
+        "cut": "ink"
+      },
+      "volt": {
+        "ground": "caption_active_bg",
+        "ink": "caption_active_ink",
+        "mark": "caption_active_ink",
+        "word": "caption_active_ink",
+        "highlight": {
+          "ground": "caption_plate",
+          "ink": "caption_ink"
+        },
+        "cut": "caption_active_ink"
+      },
+      "tomato": {
+        "ground": "scrap",
+        "ink": "caption_ink",
+        "mark": "caption_ink",
+        "word": "caption_ink",
+        "highlight": {
+          "ground": "caption_plate",
+          "ink": "caption_ink"
+        },
+        "cut": "caption_ink"
+      }
+    },
+    "caption": {
+      "size": 104,
+      "min_size": 74,
+      "max_chars": 20,
+      "word_padding": 0.1,
+      "word_gap": 0.08,
+      "style": "surligne"
+    },
+    "title": {
+      "size": 180,
+      "min_size": 80,
+      "leading": 1.06
+    },
+    "grounds": {
+      "stage": [
+        "ink"
+      ],
+      "title": "ink",
+      "cta": "ink"
+    },
+    "tint": [
+      "accent",
+      "caption_active_bg"
+    ],
+    "transitions": [
+      "photo-slap",
+      "tape-rip"
+    ],
+    "sfx": "scissors",
+    "tracking": 0,
+    "reach": {
+      "knob": "mess",
+      "title": {"hold": "line", "edge": [0.05, 0.08, 0.08, 0.08], "turn": [-1.2, 0.8], "pivot": 0.2},
+      "card": {"edge": [20, 20, 20, 20], "turn": 2, "on_poster": [[330, -66, 270, 78, -6]], "on_proof": [[-104, -52, 240, 78, -38], [775, -52, 240, 78, 34]]},
+      "sticker": {"edge": 16, "turn": 1}
+    },
+    "flat": {"align": "left"}
+  }
+}

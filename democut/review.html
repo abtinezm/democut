@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; media-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>{{title}}</title>
+<style>
+:root { --ink: #17181a; --soft: #5d6066; --rule: #d9dbde; --well: #f3f4f5; --page: #fff;
+  --accent: {{accent}}; --on-accent: {{on_accent}}; --deep: {{deep}}; color-scheme: light; }
+* { box-sizing: border-box; margin: 0; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { font: 16px/1.5 -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--ink); background: var(--page); }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--deep); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.time { font: 600 14px/1.4 ui-monospace, "SF Mono", Consolas, "Roboto Mono", monospace;
+  font-variant-numeric: tabular-nums; }
+
+header { display: flex; align-items: center; gap: 24px; padding: 24px 40px;
+  border-bottom: 1px solid var(--rule); }
+.brand { flex: none; display: flex; align-items: center; min-height: 56px; }
+.brand img { display: block; max-width: 180px; max-height: 56px; }
+.brand.dark { background: #111114; padding: 10px 14px; }
+.brand b { font-size: 22px; line-height: 1.2; }
+header div + div { padding-left: 24px; border-left: 1px solid var(--rule); }
+h1 { font-size: 20px; line-height: 1.3; font-weight: 650; }
+header p { color: var(--soft); font-size: 14px; }
+
+main { display: grid; grid-template-columns: minmax(280px, 400px) minmax(0, 620px); gap: 56px;
+  padding: 40px; justify-content: center; align-items: start; }
+.watch { position: sticky; top: 24px; }
+video { display: block; width: 100%; max-height: calc(100vh - 150px); aspect-ratio: 9 / 16;
+  background: #000; object-fit: contain; }
+.map { position: relative; display: flex; gap: 2px; height: 28px; margin-top: 12px; }
+.map button { flex: 1 1 0; min-width: 0; border: 0; padding: 0; background: var(--rule); }
+.map button:hover { background: #bfc2c7; }
+.map button.on { background: var(--ink); }
+.map i { position: absolute; top: -4px; bottom: -4px; width: 4px; margin-left: -2px;
+  background: var(--accent); box-shadow: 0 0 0 2px var(--page); pointer-events: none; }
+.hint { margin-top: 8px; font-size: 14px; color: var(--soft); }
+
+h2 { font-size: 24px; line-height: 1.25; font-weight: 650; letter-spacing: -.01em; }
+section + section { margin-top: 56px; }
+section > p { margin-top: 6px; color: var(--soft); max-width: 60ch; }
+.write { margin-top: 20px; border: 1px solid #8d9096; }
+.write:focus-within { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.write textarea { display: block; width: 100%; min-height: 84px; padding: 12px 14px; border: 0;
+  resize: vertical; background: none; outline: 0; }
+.write footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px;
+  padding: 10px 10px 10px 14px; background: var(--well); }
+.write label { font-size: 14px; display: flex; align-items: center; gap: 8px; }
+.write .main { margin-left: auto; }
+.main, .plain { min-height: 44px; padding: 0 18px; border: 1px solid var(--ink); font-weight: 600;
+  background: var(--page); }
+.main { background: var(--accent); color: var(--on-accent); border-color: var(--deep); }
+.main:hover { filter: brightness(.94); }
+.plain:hover { background: var(--well); }
+.notes { list-style: none; padding: 0; margin-top: 16px; }
+.notes li { display: grid; grid-template-columns: 72px 1fr auto; gap: 12px; align-items: baseline;
+  padding: 12px 0; border-bottom: 1px solid var(--rule); }
+.notes p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.go { border: 0; padding: 4px 0; background: none; text-align: left; color: var(--deep);
+  text-decoration: underline; text-underline-offset: 3px; }
+.drop { border: 0; background: none; color: var(--soft); font-size: 14px; padding: 4px;
+  text-decoration: underline; }
+
+fieldset { border: 0; padding: 0; margin-top: 20px; }
+.answer { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.answer label { display: flex; gap: 12px; align-items: center; min-height: 56px; padding: 10px 14px;
+  border: 1px solid #8d9096; cursor: pointer; font-weight: 600; }
+.answer label:has(:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+input[type=radio], input[type=checkbox] { width: 20px; height: 20px; accent-color: var(--ink);
+  flex: none; }
+.who { display: block; margin-top: 16px; font-weight: 600; }
+.who input { display: block; width: 100%; min-height: 44px; margin-top: 6px; padding: 0 14px;
+  border: 1px solid #8d9096; font-weight: 400; background: var(--page); }
+.send { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.said { min-height: 24px; margin-top: 10px; font-weight: 600; }
+
+.shots { list-style: none; padding: 0; margin-top: 20px; }
+.shots li { display: grid; grid-template-columns: 90px 1fr; gap: 20px; padding: 16px 0;
+  border-top: 1px solid var(--rule); }
+.shots button { display: block; border: 0; padding: 0; background: none; }
+.shots img { display: block; width: 90px; }
+.shots p { margin-top: 4px; }
+.texts { margin-top: 20px; padding: 0; list-style-position: inside; }
+.texts li { padding: 12px 0; border-top: 1px solid var(--rule); }
+dl { margin-top: 16px; }
+dt { font-weight: 600; margin-top: 16px; }
+dd { margin: 4px 0 0; overflow-wrap: anywhere; }
+
+@media (max-width: 860px) {
+  header { padding: 16px 20px; gap: 16px; }
+  header div + div { padding-left: 16px; }
+  .brand img { max-width: 104px; }
+  main { display: block; padding: 20px; }
+  .watch { position: static; max-width: 400px; margin: 0 auto 40px; }
+  video { max-height: 74vh; }
+  h2 { font-size: 21px; }
+  .answer { grid-template-columns: 1fr; }
+  .notes li { grid-template-columns: 56px 1fr auto; }
+  .send > * { flex: 1 1 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .watch, .write, .send, .answer, .who { display: none; } main { display: block; } }
+</style>
+</head>
+<body>
+<header>
+{{brand}}
+<div><h1>{{project}}</h1><p>{{version}}</p></div>
+</header>
+<main>
+<div class="watch">
+<video id="video" controls playsinline preload="metadata" poster="{{poster}}" aria-label="{{project}}"></video>
+<div class="map" id="map" hidden></div>
+<p class="hint" id="hint">{{t_noscript}}</p>
+</div>
+<div>
+<section id="feedback" hidden>
+<h2>{{t_notes}}</h2>
+<p>{{t_notes_how}}</p>
+<div class="write">
+<textarea id="text" maxlength="1500" aria-label="{{t_note}}" placeholder="{{t_placeholder}}"></textarea>
+<footer><span class="time" id="when">0:00</span>
+<label><input type="checkbox" id="whole">{{t_whole}}</label>
+<button class="main" id="add" type="button">{{t_add}}</button></footer>
+</div>
+<ul class="notes" id="notes"></ul>
+</section>
+<section id="answer" hidden>
+<h2>{{t_answer}}</h2>
+<fieldset class="answer"><legend hidden>{{t_answer}}</legend>
+<label><input type="radio" name="decision" value="approved">{{t_approve}}</label>
+<label><input type="radio" name="decision" value="changes">{{t_change}}</label>
+</fieldset>
+<label class="who">{{t_name}}<input id="name" maxlength="80" autocomplete="name"></label>
+<div class="send">
+<button class="main" id="copy" type="button">{{t_copy}}</button>
+<button class="plain" id="save" type="button">{{t_save}}</button>
+<button class="plain" id="mail" type="button" hidden>{{t_mail}}</button>
+</div>
+<p class="said" id="said" role="status"></p>
+<p>{{t_nothing_sent}}</p>
+</section>
+<section>
+<h2>{{t_shots}}</h2>
+<ul class="shots">{{shots}}</ul>
+</section>
+{{texts}}
+{{rights}}
+</div>
+</main>
+<script type="application/json" id="facts">{{facts}}</script>
+<script type="application/octet-stream" id="film">{{film}}</script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var facts = JSON.parse($('facts').textContent), T = facts.words, video = $('video');
+  var state = {notes: [], name: '', decision: ''};
+  try { state = Object.assign(state, JSON.parse(localStorage.getItem(facts.key) || '{}')); } catch (e) {}
+  function keep() { try { localStorage.setItem(facts.key, JSON.stringify(state)); } catch (e) {} }
+
+  var raw = atob($('film').textContent.trim()), bytes = new Uint8Array(raw.length);
+  for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+  video.src = URL.createObjectURL(new Blob([bytes], {type: 'video/mp4'}));
+  raw = null; $('film').textContent = '';
+
+  function clock(s) { s = Math.floor(s + 0.001); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+  function seek(at, show) {
+    video.pause(); video.currentTime = Math.min(at + 0.01, facts.length);
+    if (show && window.innerWidth <= 860) video.scrollIntoView({block: 'start'});
+  }
+  function el(tag, set, kids) {
+    var node = document.createElement(tag);
+    Object.keys(set || {}).forEach(function (k) { node[k] = set[k]; });
+    (kids || []).forEach(function (kid) { node.append(kid); });
+    return node;
+  }
+
+  // The film, scene by scene, with a mark where there is a note.
+  facts.scenes.forEach(function (scene) {
+    var part = el('button', {type: 'button', onclick: function () { seek(scene.at); }});
+    part.style.flexGrow = scene.lasts;
+    part.setAttribute('aria-label', T.go + ' ' + clock(scene.at));
+    $('map').append(part);
+  });
+  function follow() {
+    var parts = $('map').querySelectorAll('button');
+    facts.scenes.forEach(function (scene, at) {
+      parts[at].className = video.currentTime >= scene.at && video.currentTime < scene.at + scene.lasts ? 'on' : '';
+    });
+    if (!$('text').value) moment = video.currentTime;
+    $('when').textContent = $('whole').checked ? T.whole : clock(moment);
+  }
+  var moment = 0;
+  ['timeupdate', 'seeked', 'loadedmetadata'].forEach(function (name) { video.addEventListener(name, follow); });
+  $('whole').onchange = follow;
+  $('text').onfocus = function () { video.pause(); follow(); };
+
+  function draw() {
+    state.notes.sort(function (a, b) { return (a.at === null ? -1 : a.at) - (b.at === null ? -1 : b.at); });
+    $('notes').replaceChildren.apply($('notes'), state.notes.map(function (note, index) {
+      var when = note.at === null ? el('span', {className: 'time', textContent: T.whole_short})
+        : el('button', {type: 'button', className: 'go time', textContent: clock(note.at),
+                        onclick: function () { seek(note.at, true); }});
+      return el('li', {}, [when, el('p', {textContent: note.text}),
+        el('button', {type: 'button', className: 'drop', textContent: T.remove,
+                      onclick: function () { state.notes.splice(index, 1); keep(); draw(); }})]);
+    }));
+    $('map').querySelectorAll('i').forEach(function (mark) { mark.remove(); });
+    state.notes.forEach(function (note) {
+      if (note.at === null) return;
+      var mark = el('i'); mark.style.left = 100 * note.at / facts.length + '%'; $('map').append(mark);
+    });
+  }
+  function add() {
+    var text = $('text').value.trim();
+    if (!text) { $('text').focus(); return; }
+    state.notes.push({at: $('whole').checked ? null : Math.round(moment * 10) / 10, text: text});
+    $('text').value = ''; $('whole').checked = false;
+    keep(); draw(); follow();
+  }
+  $('add').onclick = add;
+  $('text').onkeydown = function (event) {
+    if (event.key === 'Enter' && (event.metaKey || event.ctrlKey)) { event.preventDefault(); add(); }
+  };
+
+  document.querySelectorAll('[name=decision]').forEach(function (option) {
+    option.checked = option.value === state.decision;
+    option.onchange = function () { state.decision = option.value; keep(); };
+  });
+  $('name').value = state.name;
+  $('name').oninput = function () { state.name = $('name').value; keep(); };
+
+  // What comes back: text a person can read, and the studio too.
+  function message() {
+    if ($('text').value.trim()) add();
+    if (!state.notes.length && !state.decision) { say(T.empty); return null; }
+    if (!state.decision) { say(T.choose); return null; }
+    var lines = [facts.subject, T.by + ' ' + (state.name.trim().replace(/\s+/g, ' ') || '-'),
+                 T.decision + ' ' + (state.decision === 'approved' ? T.approved : T.changes), ''];
+    state.notes.forEach(function (note) {
+      lines.push('[' + (note.at === null ? T.whole_short : clock(note.at)) + '] '
+                 + note.text.replace(/\s*\n\s*/g, ' '));
+    });
+    return lines.join('\n').trim() + '\n';
+  }
+  function say(text) { $('said').textContent = text; }
+  $('copy').onclick = function () {
+    var text = message(); if (!text) return;
+    function byHand() {
+      var box = el('textarea', {value: text}); document.body.append(box); box.select();
+      var done = document.execCommand('copy'); box.remove(); say(done ? T.copied : T.not_copied);
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText)
+      navigator.clipboard.writeText(text).then(function () { say(T.copied); }, byHand);
+    else byHand();
+  };
+  $('save').onclick = function () {
+    var text = message(); if (!text) return;
+    var link = el('a', {href: URL.createObjectURL(new Blob([text], {type: 'text/plain'})),
+                        download: facts.file});
+    document.body.append(link); link.click(); link.remove(); say(T.saved);
+  };
+  if (facts.contact) {
+    $('mail').hidden = false;
+    $('mail').onclick = function () {
+      var text = message(); if (!text) return;
+      location.href = 'mailto:' + encodeURIComponent(facts.contact).replace('%40', '@') + '?subject='
+        + encodeURIComponent(facts.subject) + '&body=' + encodeURIComponent(text.replace(/\n/g, '\r\n'));
+      say(T.mailed);
+    };
+  }
+
+  document.querySelectorAll('[data-at]').forEach(function (shot) {
+    shot.onclick = function () { seek(+shot.dataset.at, true); };
+  });
+  $('hint').textContent = T.map;
+  $('feedback').hidden = $('answer').hidden = $('map').hidden = false;
+  draw(); follow();
+})();
+</script>
+</body>
+</html>

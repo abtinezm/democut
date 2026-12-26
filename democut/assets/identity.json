@@ -1,0 +1,38 @@
+{
+  "name": "Salle de montage",
+  "palette": {
+    "ink": "#0D0D0F",
+    "paper": "#F3EFE6",
+    "volt": "#C8FF2E",
+    "tomato": "#FF4D2E",
+    "grey_900": "#1A1A1F",
+    "grey_800": "#2A2A31",
+    "grey_400": "#8A8A93"
+  },
+  "accents": {
+    "volt": "#C8FF2E",
+    "signal": "#2EE6FF",
+    "uv": "#B78CFF",
+    "flash": "#FF6BC4",
+    "orange": "#FF9A1F",
+    "mint": "#4DFFB0",
+    "sun": "#FFDD2E",
+    "ice": "#8FD0FF"
+  },
+  "alert_partner": "#4D94FF",
+  "type": {
+    "display": {"family": "Bricolage Grotesque", "weight": "800", "style": "normal"},
+    "label": {"family": "Bricolage Grotesque", "weight": "700", "style": "normal"},
+    "accent": {"family": "Instrument Serif", "weight": "400", "style": "italic"},
+    "mono": {"family": "JetBrains Mono", "weight": "400", "style": "normal"},
+    "mono_bold": {"family": "JetBrains Mono", "weight": "700", "style": "normal"}
+  },
+  "stamps": {
+    "AVANT": {"tone": "tomato", "shape": "stamp"},
+    "APRÈS": {"tone": "volt", "shape": "stamp"},
+    "CUT": {"tone": "volt", "shape": "tape"},
+    "GRATUIT": {"tone": "volt", "shape": "burst"},
+    "1 COMMANDE": {"tone": "paper", "shape": "stamp"},
+    "LIEN EN BIO": {"tone": "tomato", "shape": "burst"}
+  }
+}

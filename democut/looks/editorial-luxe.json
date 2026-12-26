@@ -1,0 +1,277 @@
+{
+  "order": 5,
+  "slug": "editorial-luxe",
+  "name": "Éditorial Luxe",
+  "tone": "Premium, posé. Ton produit traité comme une couverture de magazine.",
+  "tone_en": "Premium and calm. Your product as a magazine cover.",
+  "description": "A magazine cover: one serif, two values, one metal, and nothing bounces.",
+  "palette": {
+    "shade": "#000000",
+    "grain_ink": "#808080",
+    "bg": "#F4EDE0",
+    "panel": "#12100D",
+    "ink": "#12100D",
+    "on_panel": "#F4EDE0",
+    "accent": "#A87B2C",
+    "accent_on_panel": "#DDB565",
+    "seal": "#D3A650",
+    "caption_plate": "#12100D",
+    "caption_ink": "#F4EDE0",
+    "caption_active": "#DDB565",
+    "seal_ink": "#12100D"
+  },
+  "knobs": {
+    "metal": {
+      "type": "choice",
+      "label": "Métal",
+      "label_en": "Metal",
+      "default": "or",
+      "options": {
+        "or": {
+          "label": "Or",
+          "label_en": "Gold"
+        },
+        "cuivre": {
+          "label": "Cuivre",
+          "label_en": "Copper",
+          "set": {
+            "accent": "#A65A33",
+            "accent_on_panel": "#E79A70",
+            "seal": "#D98A60",
+            "caption_active": "#E79A70"
+          }
+        },
+        "argent": {
+          "label": "Argent",
+          "label_en": "Silver",
+          "set": {
+            "accent": "#6F737A",
+            "accent_on_panel": "#C9CED6",
+            "seal": "#BFC4CC",
+            "caption_active": "#C9CED6"
+          }
+        }
+      }
+    },
+    "base": {
+      "type": "choice",
+      "label": "Papier",
+      "label_en": "Paper",
+      "default": "creme",
+      "options": {
+        "creme": {
+          "label": "Crème, panneau noir",
+          "label_en": "Cream, black panel"
+        },
+        "nuit": {
+          "label": "Noir, panneau crème",
+          "label_en": "Black, cream panel",
+          "set": {
+            "bg": "#12100D",
+            "panel": "#F4EDE0",
+            "ink": "#F4EDE0",
+            "on_panel": "#12100D",
+            "accent": "#DDB565",
+            "accent_on_panel": "#8E6418",
+            "caption_plate": "#F4EDE0",
+            "caption_ink": "#12100D",
+            "caption_active": "#8E6418"
+          },
+          "when": {
+            "metal=cuivre": {
+              "accent": "#E79A70",
+              "accent_on_panel": "#96491F",
+              "caption_active": "#96491F"
+            },
+            "metal=argent": {
+              "accent": "#C9CED6",
+              "accent_on_panel": "#5D626A",
+              "caption_active": "#5D626A"
+            }
+          }
+        }
+      }
+    },
+    "grain": {
+      "type": "range",
+      "label": "Grain du papier",
+      "label_en": "Paper grain",
+      "min": 0,
+      "max": 0.2,
+      "step": 0.02,
+      "default": 0.08
+    },
+    "energy": {
+      "type": "range",
+      "label": "Lenteur",
+      "label_en": "Pace",
+      "min": 0.5,
+      "max": 0.9,
+      "step": 0.1,
+      "default": 0.7,
+      "motion_only": true
+    },
+    "stickers": {
+      "type": "range",
+      "label": "Sceau",
+      "label_en": "Seal",
+      "min": 0,
+      "max": 1,
+      "step": 1,
+      "default": 1
+    }
+  },
+  "contrast": [
+    [
+      "caption_ink",
+      "caption_plate",
+      7
+    ],
+    [
+      "caption_active",
+      "caption_plate",
+      4.5
+    ],
+    [
+      "accent",
+      "bg",
+      3
+    ],
+    [
+      "ink",
+      "bg",
+      7
+    ]
+  ],
+  "fixed": [
+    "one metal at a time, flat, no gradient",
+    "two values: cream and black",
+    "roman and italic of one serif",
+    "nothing bounces"
+  ],
+  "motifs": [
+    "drop cap",
+    "black panel and its edge",
+    "folio",
+    "single gold hairline"
+  ],
+  "variant": {
+    "label": "papier = noir, métal = cuivre",
+    "set": {
+      "base": "nuit",
+      "metal": "cuivre"
+    }
+  },
+  "engine": {
+    "type": {
+      "title": "bodoni",
+      "accent": "bodoni-italic",
+      "label": "tenor",
+      "caption": "bodoni",
+      "caption_active": "bodoni-italic",
+      "mono": "mono",
+      "mono_bold": "mono_bold"
+    },
+    "colours": {
+      "background": "bg",
+      "surface": "bg",
+      "border": "accent",
+      "accent": "accent",
+      "alert": "accent",
+      "text": "ink",
+      "muted": "ink",
+      "terminal_background": "bg",
+      "terminal_text": "ink",
+      "terminal_command": "ink",
+      "terminal_prompt": "accent",
+      "terminal_result": "panel",
+      "terminal_result_ink": "on_panel",
+      "mask": "panel",
+      "mask_hatch": "on_panel"
+    },
+    "tones": {
+      "ink": {
+        "ground": "bg",
+        "ink": "ink",
+        "mark": "accent",
+        "word": "ink",
+        "highlight": {
+          "ground": "panel",
+          "ink": "on_panel"
+        },
+        "cut": "ink"
+      },
+      "paper": {
+        "ground": "panel",
+        "ink": "on_panel",
+        "mark": "accent_on_panel",
+        "word": "accent_on_panel",
+        "highlight": {
+          "ground": "bg",
+          "ink": "ink"
+        },
+        "cut": "accent_on_panel"
+      },
+      "volt": {
+        "ground": "seal",
+        "ink": "seal_ink",
+        "mark": "seal_ink",
+        "word": "seal_ink",
+        "highlight": {
+          "ground": "panel",
+          "ink": "on_panel"
+        },
+        "cut": "seal_ink"
+      },
+      "tomato": {
+        "ground": "panel",
+        "ink": "on_panel",
+        "mark": "accent_on_panel",
+        "word": "accent_on_panel",
+        "highlight": {
+          "ground": "bg",
+          "ink": "ink"
+        },
+        "cut": "accent_on_panel"
+      }
+    },
+    "caption": {
+      "size": 112,
+      "min_size": 80,
+      "max_chars": 20,
+      "word_padding": 0.02,
+      "word_gap": 0.2,
+      "style": "couleur"
+    },
+    "title": {
+      "size": 200,
+      "min_size": 84,
+      "leading": 1.02
+    },
+    "grounds": {
+      "stage": [
+        "ink"
+      ],
+      "title": "ink",
+      "cta": "paper"
+    },
+    "tint": [
+      "accent",
+      "accent_on_panel",
+      "seal",
+      "caption_active"
+    ],
+    "transitions": [
+      "panel-rise",
+      "page-wipe"
+    ],
+    "sfx": "hushed",
+    "tracking": -0.015,
+    "reach": {
+      "title": {"hold": "ink", "edge": [0, 0, 0, 0], "turn": [0]},
+      "card": {"edge": [0, 0, 0, 0], "turn": 0},
+      "sticker": {"edge": 0, "turn": 0}
+    },
+    "flat": {"align": "left"}
+  }
+}

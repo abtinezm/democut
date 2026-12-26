@@ -1,0 +1,10 @@
+# Exact selected command output; regenerate with python tools/make_demo_cli.py
+$ python -m unittest tests.test_cache
+.........
+Ran 9 tests in 0.005s
+OK
+
+$ python -m democut doctor
+filters    : all required present
+presets    : democut, light, studio, terminal
+voice (fr) : engine chosen -> pocket

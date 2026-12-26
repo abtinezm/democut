@@ -1,0 +1,53 @@
+# Build pipeline logs
+.pipeline/
+
+# Render outputs and rushes: regenerate them, never commit them
+out/
+exports/
+rushes/
+
+# The card of the demo (redrawn from demo/mcp-session.txt by tools/meta_demo.py)
+demo/assets/
+
+# Media never belongs in the repository -- except the bundled OFL fonts
+*.mp4
+*.mov
+*.wav
+*.aiff
+!democut/assets/fonts/*
+
+__pycache__/
+*.pyc
+.DS_Store
+* 2.*
+
+# Independent review artifacts
+review-output/
+
+# Remotion agent skills (dev tooling, cloned from remotion-dev/skills)
+.claude/skills/remotion-*/
+node_modules/
+out-ffmpeg/
+.motion-preview/
+
+# Web images fetched by `democut assets` (plans pin them by id)
+web-assets/
+
+# Environments made by 'democut voices install' and recordings
+.democut/
+*.m4a
+
+# Boards drawn by `democut style preview`
+style-preview/
+
+!democut/studio/show/*
+.env
+.env.*
+.http-token
+*.pem
+*.key
+*.p12
+*.sqlite*
+*.log
+.venv/
+.cache/

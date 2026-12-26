@@ -1,0 +1,258 @@
+{
+  "order": 8,
+  "slug": "breaking-news",
+  "name": "Breaking News",
+  "tone": "Urgent, info. Ta mise à jour traitée comme l'info du jour.",
+  "tone_en": "Urgent. Your update, treated as the news of the day.",
+  "description": "Your update as the news of the day: slabs, lower thirds, a ticker of product facts.",
+  "palette": {
+    "shade": "#000000",
+    "bg": "#0A1B45",
+    "surface": "#12296A",
+    "ink": "#FFFFFF",
+    "accent": "#D5101E",
+    "on_accent": "#FFFFFF",
+    "strip": "#FFFFFF",
+    "on_strip": "#0A1B45",
+    "caption_plate": "#FFFFFF",
+    "caption_ink": "#0A1B45",
+    "caption_active_bg": "#D5101E",
+    "caption_active_ink": "#FFFFFF"
+  },
+  "knobs": {
+    "channel": {
+      "type": "choice",
+      "label": "Chaîne",
+      "label_en": "Channel",
+      "default": "marine",
+      "options": {
+        "marine": {
+          "label": "Marine et rouge",
+          "label_en": "Navy and red"
+        },
+        "alerte": {
+          "label": "Noir et jaune alerte",
+          "label_en": "Black and alert yellow",
+          "set": {
+            "bg": "#101010",
+            "surface": "#262626",
+            "accent": "#FFC800",
+            "on_accent": "#101010",
+            "on_strip": "#101010",
+            "caption_ink": "#101010",
+            "caption_active_bg": "#FFC800",
+            "caption_active_ink": "#101010"
+          }
+        },
+        "eco": {
+          "label": "Vert sapin et orange",
+          "label_en": "Pine green and orange",
+          "set": {
+            "bg": "#06312B",
+            "surface": "#0C4A41",
+            "accent": "#C8420A",
+            "on_strip": "#06312B",
+            "caption_ink": "#06312B",
+            "caption_active_bg": "#C8420A"
+          }
+        }
+      }
+    },
+    "urgency": {
+      "type": "range",
+      "label": "Urgence (taille des bandes)",
+      "label_en": "Urgency (size of the bands)",
+      "min": 0.4,
+      "max": 1.2,
+      "step": 0.1,
+      "default": 1
+    },
+    "ticker": {
+      "type": "choice",
+      "label": "Téléscripteur",
+      "label_en": "Ticker",
+      "default": "oui",
+      "options": {
+        "oui": {
+          "label": "Affiché",
+          "label_en": "Shown"
+        },
+        "non": {
+          "label": "Masqué",
+          "label_en": "Hidden"
+        }
+      }
+    },
+    "energy": {
+      "type": "range",
+      "label": "Énergie",
+      "label_en": "Energy",
+      "min": 0.8,
+      "max": 1.4,
+      "step": 0.1,
+      "default": 1.2,
+      "motion_only": true
+    },
+    "stickers": {
+      "type": "range",
+      "label": "Stickers par scène",
+      "label_en": "Stickers per scene",
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "default": 1
+    }
+  },
+  "contrast": [
+    [
+      "caption_ink",
+      "caption_plate",
+      7
+    ],
+    [
+      "caption_active_ink",
+      "caption_active_bg",
+      4.5
+    ],
+    [
+      "on_accent",
+      "accent",
+      4.5
+    ],
+    [
+      "ink",
+      "bg",
+      7
+    ]
+  ],
+  "fixed": [
+    "lower third holds every caption",
+    "12 degree slant",
+    "ticker carries facts from the product only",
+    "no real channel's logo or layout"
+  ],
+  "motifs": [
+    "lower third",
+    "ticker fed with the real changelog",
+    "EN DIRECT bug with pulsing dot",
+    "slanted slabs at 12 degrees"
+  ],
+  "variant": {
+    "label": "chaîne = noir et jaune alerte",
+    "set": {
+      "channel": "alerte"
+    }
+  },
+  "engine": {
+    "type": {
+      "title": "sofia-xcond",
+      "accent": "sofia-xcond",
+      "label": "sofia-xcond",
+      "caption": "sofia-xcond",
+      "text": "sofia-cond",
+      "mono": "mono",
+      "mono_bold": "mono_bold"
+    },
+    "colours": {
+      "background": "bg",
+      "surface": "surface",
+      "border": "strip",
+      "accent": "accent",
+      "alert": "accent",
+      "text": "ink",
+      "muted": "ink",
+      "terminal_background": "surface",
+      "terminal_text": "ink",
+      "terminal_command": "ink",
+      "terminal_prompt": "ink",
+      "terminal_result": "accent",
+      "terminal_result_ink": "on_accent",
+      "mask": "bg",
+      "mask_hatch": "strip"
+    },
+    "tones": {
+      "ink": {
+        "ground": "bg",
+        "ink": "ink",
+        "mark": "ink",
+        "word": "ink",
+        "highlight": {
+          "ground": "accent",
+          "ink": "on_accent"
+        },
+        "cut": "ink"
+      },
+      "paper": {
+        "ground": "bg",
+        "ink": "ink",
+        "mark": "ink",
+        "word": "ink",
+        "highlight": {
+          "ground": "accent",
+          "ink": "on_accent"
+        },
+        "cut": "ink"
+      },
+      "volt": {
+        "ground": "accent",
+        "ink": "on_accent",
+        "mark": "on_accent",
+        "word": "on_accent",
+        "highlight": {
+          "ground": "strip",
+          "ink": "on_strip"
+        },
+        "cut": "on_accent"
+      },
+      "tomato": {
+        "ground": "strip",
+        "ink": "on_strip",
+        "mark": "on_strip",
+        "word": "on_strip",
+        "highlight": {
+          "ground": "accent",
+          "ink": "on_accent"
+        },
+        "cut": "on_strip"
+      }
+    },
+    "caption": {
+      "size": 132,
+      "min_size": 92,
+      "max_chars": 26,
+      "word_padding": 0.12,
+      "word_gap": 0.06,
+      "style": "surligne",
+      "upper": true
+    },
+    "title": {
+      "size": 280,
+      "min_size": 100,
+      "leading": 0.92
+    },
+    "grounds": {
+      "stage": [
+        "ink"
+      ],
+      "title": "ink",
+      "cta": "ink"
+    },
+    "tint": [
+      "accent",
+      "caption_active_bg"
+    ],
+    "transitions": [
+      "slab-wipe",
+      "flash"
+    ],
+    "sfx": "newsroom",
+    "tracking": -0.01,
+    "upper": true,
+    "reach": {
+      "title": {"hold": "line", "edge": [0.12, 0, 0.44, 0], "turn": [0]},
+      "card": {"edge": [10, 10, 10, 10], "turn": 0},
+      "sticker": {"edge": 14, "turn": 0}
+    },
+    "flat": {"align": "left"}
+  }
+}

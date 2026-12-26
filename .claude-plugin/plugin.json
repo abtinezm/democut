@@ -1,0 +1,17 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-plugin.json",
+  "name": "democut",
+  "displayName": "DemoCut",
+  "version": "0.1.0",
+  "description": "Turn a real demo recording into a vertical, ready-to-post short video: voice-over, subtitles, captions, cover and an automated QA gate. The Python engine renders without any model.",
+  "author": {
+    "name": "DemoCut contributors"
+  },
+  "license": "MIT",
+  "keywords": ["video", "ffmpeg", "tiktok", "shorts", "demo", "screencast"],
+  "metadata": {
+    "engine": "python >= 3.9, FFmpeg with libx264, libass and drawtext",
+    "platforms": ["macOS", "Windows 10/11", "Linux"],
+    "entrypoint": "python -m democut"
+  }
+}

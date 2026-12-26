@@ -1,0 +1,238 @@
+{
+  "order": 1,
+  "slug": "riso-zine",
+  "name": "Riso Zine",
+  "tone": "Artisanal, chaleureux. Deux encres, un papier, un calage un peu à côté.",
+  "tone_en": "Hand-made and warm. Two inks, one paper, a press that is a hair off.",
+  "description": "Two inks on cream paper, printed slightly off register, with real halftone.",
+  "palette": {
+    "bg": "#F6EEDF",
+    "ink": "#23409A",
+    "accent": "#FF48B0",
+    "accent2": "#2F55C8",
+    "caption_plate": "#F6EEDF",
+    "caption_ink": "#23409A",
+    "caption_active_bg": "#FF48B0",
+    "caption_active_ink": "#24106B"
+  },
+  "knobs": {
+    "inks": {
+      "type": "choice",
+      "label": "Paire d'encres",
+      "label_en": "Pair of inks",
+      "default": "rose_bleu",
+      "options": {
+        "rose_bleu": {
+          "label": "Rose fluo et bleu",
+          "label_en": "Fluo pink and blue"
+        },
+        "orange_vert": {
+          "label": "Orange fluo et vert",
+          "label_en": "Fluo orange and green",
+          "set": {
+            "ink": "#0B5A43",
+            "accent": "#FF7A3D",
+            "accent2": "#12805F",
+            "caption_ink": "#0B5A43",
+            "caption_active_bg": "#FF7A3D",
+            "caption_active_ink": "#0B2A1F"
+          }
+        },
+        "jaune_bordeaux": {
+          "label": "Jaune et bordeaux",
+          "label_en": "Yellow and burgundy",
+          "set": {
+            "ink": "#7A1836",
+            "accent": "#FFC421",
+            "accent2": "#A32449",
+            "caption_ink": "#7A1836",
+            "caption_active_bg": "#FFC421",
+            "caption_active_ink": "#5E0D27"
+          }
+        }
+      }
+    },
+    "misregistration": {
+      "type": "range",
+      "label": "Décalage des encres",
+      "label_en": "Ink offset",
+      "min": 3,
+      "max": 18,
+      "step": 1,
+      "default": 10
+    },
+    "grain": {
+      "type": "range",
+      "label": "Grain du papier",
+      "label_en": "Paper grain",
+      "min": 0.1,
+      "max": 0.6,
+      "step": 0.05,
+      "default": 0.35
+    },
+    "energy": {
+      "type": "range",
+      "label": "Énergie",
+      "label_en": "Energy",
+      "min": 0.6,
+      "max": 1.2,
+      "step": 0.1,
+      "default": 0.9,
+      "motion_only": true
+    },
+    "stickers": {
+      "type": "range",
+      "label": "Stickers par scène",
+      "label_en": "Stickers per scene",
+      "min": 0,
+      "max": 2,
+      "step": 1,
+      "default": 1
+    }
+  },
+  "contrast": [
+    [
+      "caption_ink",
+      "caption_plate",
+      4.5
+    ],
+    [
+      "caption_active_ink",
+      "caption_active_bg",
+      4.5
+    ],
+    [
+      "ink",
+      "bg",
+      4.5
+    ]
+  ],
+  "fixed": [
+    "exactly two inks on paper, never a third",
+    "multiply overprint",
+    "halftone in place of any gradient or shadow",
+    "misregistration never reaches 0"
+  ],
+  "motifs": [
+    "two inks that multiply into a third",
+    "misregistration",
+    "real halftone made from the image",
+    "hand circle and arrow"
+  ],
+  "variant": {
+    "label": "encres = orange fluo et vert, décalage 15",
+    "set": {
+      "inks": "orange_vert",
+      "misregistration": 15
+    }
+  },
+  "engine": {
+    "type": {
+      "title": "caprasimo",
+      "accent": "caprasimo",
+      "label": "caprasimo",
+      "caption": "caprasimo",
+      "mono": "mono",
+      "mono_bold": "mono_bold"
+    },
+    "colours": {
+      "background": "bg",
+      "surface": "bg",
+      "border": "ink",
+      "accent": "accent",
+      "alert": "accent2",
+      "text": "ink",
+      "muted": "ink",
+      "terminal_background": "bg",
+      "terminal_text": "ink",
+      "terminal_command": "ink",
+      "terminal_prompt": "accent2",
+      "terminal_result": "caption_active_bg",
+      "terminal_result_ink": "caption_active_ink",
+      "mask": "ink",
+      "mask_hatch": "bg"
+    },
+    "tones": {
+      "ink": {
+        "ground": "bg",
+        "ink": "ink",
+        "mark": "ink",
+        "word": "ink",
+        "highlight": {
+          "ground": "caption_active_bg",
+          "ink": "caption_active_ink"
+        },
+        "cut": "ink"
+      },
+      "paper": {
+        "ground": "bg",
+        "ink": "ink",
+        "mark": "ink",
+        "word": "ink",
+        "highlight": {
+          "ground": "caption_active_bg",
+          "ink": "caption_active_ink"
+        },
+        "cut": "ink"
+      },
+      "volt": {
+        "ground": "caption_active_bg",
+        "ink": "caption_active_ink",
+        "mark": "caption_active_ink",
+        "word": "caption_active_ink",
+        "highlight": {
+          "ground": "bg",
+          "ink": "ink"
+        },
+        "cut": "caption_active_ink"
+      },
+      "tomato": {
+        "ground": "ink",
+        "ink": "bg",
+        "mark": "bg",
+        "word": "bg",
+        "highlight": {
+          "ground": "caption_active_bg",
+          "ink": "caption_active_ink"
+        },
+        "cut": "bg"
+      }
+    },
+    "caption": {
+      "size": 112,
+      "min_size": 76,
+      "max_chars": 20,
+      "word_padding": 0.1,
+      "word_gap": 0.08,
+      "style": "surligne"
+    },
+    "title": {
+      "size": 190,
+      "min_size": 84,
+      "leading": 0.98
+    },
+    "grounds": {
+      "stage": [
+        "ink"
+      ],
+      "title": "ink",
+      "cta": "ink"
+    },
+    "tint": [
+      "accent",
+      "caption_active_bg"
+    ],
+    "transitions": [
+      "ink-pass",
+      "sheet"
+    ],
+    "sfx": "paper",
+    "tracking": -0.01,
+    "reach": {
+      "title": {"hold": "ink", "edge": [0.02, 0.03, 0.12, 0.11], "turn": [0]},
+      "card": {"edge": [0, 0, 23, 23], "turn": -1.2},
+      "sticker": {"edge": 14, "turn": 1}
+    },
+    "flat": {"align": "left", "title_shadow": {"colour": "accent", "offset": 7}}
+  }
+}

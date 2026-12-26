@@ -1,0 +1,299 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "look.schema.json",
+  "title": "DemoCut look",
+  "description": "One art direction: its palette, its own knobs and bounds, and how the engines wear it. A look with no `engine` is drawn by the house components and the presets.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "order",
+    "slug",
+    "name",
+    "tone",
+    "tone_en",
+    "description",
+    "palette",
+    "knobs",
+    "contrast",
+    "fixed",
+    "motifs",
+    "variant"
+  ],
+  "properties": {
+    "order": {"type": "integer", "minimum": 1},
+    "slug": {"type": "string", "pattern": "^[a-z]+(-[a-z]+)*$"},
+    "name": {"type": "string", "minLength": 1},
+    "tone": {"type": "string", "minLength": 1},
+    "tone_en": {"type": "string", "minLength": 1},
+    "description": {"type": "string", "minLength": 1},
+    "palette": {"$ref": "#/$defs/palette"},
+    "knobs": {
+      "type": "object",
+      "minProperties": 2,
+      "required": ["energy", "stickers"],
+      "propertyNames": {"$ref": "#/$defs/role"},
+      "additionalProperties": {"$ref": "#/$defs/knob"}
+    },
+    "contrast": {
+      "type": "array",
+      "minItems": 1,
+      "description": "[ink role, ground role, least WCAG ratio], checked for every combination of knobs.",
+      "items": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "prefixItems": [{"$ref": "#/$defs/role"}, {"$ref": "#/$defs/role"}, {"type": "number", "minimum": 3}]
+      }
+    },
+    "fixed": {"type": "array", "minItems": 1, "items": {"type": "string"}, "description": "What no knob may change."},
+    "motifs": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+    "variant": {
+      "type": "object",
+      "required": ["label", "set"],
+      "additionalProperties": false,
+      "properties": {"label": {"type": "string"}, "set": {"type": "object", "minProperties": 1}}
+    },
+    "engine": {"$ref": "#/$defs/engine"}
+  },
+  "$defs": {
+    "toneName": {"enum": ["ink", "paper", "volt", "tomato"]},
+    "role": {"type": "string", "pattern": "^[a-z][a-z0-9_]*$"},
+    "hex": {"type": "string", "pattern": "^#[0-9A-F]{6}$"},
+    "palette": {
+      "type": "object",
+      "additionalProperties": {"$ref": "#/$defs/hex"},
+      "propertyNames": {"$ref": "#/$defs/role"},
+      "minProperties": 1
+    },
+    "offset": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["colour", "offset"],
+      "properties": {
+        "colour": {"$ref": "#/$defs/role"},
+        "offset": {"type": "integer", "minimum": 0, "maximum": 24}
+      }
+    },
+    "sides": {"type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "number", "minimum": 0}},
+    "parts": {
+      "type": "array",
+      "items": {"type": "array", "minItems": 5, "maxItems": 5, "items": {"type": "number"}}
+    },
+    "reach": {
+      "description": "How far the component draws past the rectangles it is given, so that nothing is laid out too close. Sides are left, top, right, bottom; turns are degrees, times `knob` when there is one.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["title", "card", "sticker"],
+      "properties": {
+        "knob": {"$ref": "#/$defs/role"},
+        "title": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["hold", "edge", "turn"],
+          "properties": {
+            "hold": {"enum": ["ink", "line", "content"], "description": "What `edge`, in ems, is added to: the letters, their line, or the box a browser gives the face."},
+            "edge": {"$ref": "#/$defs/sides"},
+            "turn": {"type": "array", "minItems": 1, "items": {"type": "number"}, "description": "One per line, in turn."},
+            "pivot": {"type": "number", "minimum": 0, "maximum": 1, "description": "Share of the line it turns around."}
+          }
+        },
+        "card": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["edge", "turn"],
+          "properties": {
+            "edge": {"$ref": "#/$defs/sides"},
+            "turn": {"type": "number", "description": "Under an opening title only."},
+            "on_poster": {"$ref": "#/$defs/parts", "description": "[x, y, w, h, turn] stuck on the opening card."},
+            "on_proof": {"$ref": "#/$defs/parts"}
+          }
+        },
+        "sticker": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["edge", "turn"],
+          "properties": {
+            "edge": {"type": "number", "minimum": 0},
+            "turn": {"enum": [0, 1], "description": "Whether it is stuck at the angle it is given."}
+          }
+        }
+      }
+    },
+    "flat": {
+      "description": "What the FFmpeg engine needs beside the colours, faces and drawings of the look.",
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["align"],
+      "properties": {
+        "align": {"enum": ["left", "center"]},
+        "title_shadow": {"$ref": "#/$defs/offset"}
+      }
+    },
+    "colour": {
+      "description": "A palette role, or [role, role, share] to mix the second into the first.",
+      "anyOf": [
+        {"$ref": "#/$defs/role"},
+        {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 3,
+          "prefixItems": [
+            {"$ref": "#/$defs/role"},
+            {"$ref": "#/$defs/role"},
+            {"type": "number", "minimum": 0, "maximum": 1}
+          ]
+        }
+      ]
+    },
+    "knob": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "label", "label_en", "default", "options"],
+          "additionalProperties": false,
+          "properties": {
+            "type": {"const": "choice"},
+            "label": {"type": "string"}, "label_en": {"type": "string"},
+            "default": {"type": "string"},
+            "custom": {"const": "hex"},
+            "motion_only": {"type": "boolean"},
+            "options": {
+              "type": "object",
+              "minProperties": 2,
+              "propertyNames": {"$ref": "#/$defs/role"},
+              "additionalProperties": {
+                "type": "object",
+                "required": ["label", "label_en"],
+                "additionalProperties": false,
+                "properties": {
+                  "label": {"type": "string"}, "label_en": {"type": "string"},
+                  "set": {"$ref": "#/$defs/palette"},
+                  "when": {
+                    "type": "object",
+                    "propertyNames": {"pattern": "^[a-z0-9_]+=[a-z0-9_]+$"},
+                    "additionalProperties": {"$ref": "#/$defs/palette"}
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "label", "label_en", "default", "min", "max", "step"],
+          "additionalProperties": false,
+          "properties": {
+            "type": {"const": "range"},
+            "label": {"type": "string"}, "label_en": {"type": "string"},
+            "default": {"type": "number"},
+            "min": {"type": "number"},
+            "max": {"type": "number"},
+            "step": {"type": "number", "exclusiveMinimum": 0},
+            "motion_only": {"type": "boolean"}
+          }
+        }
+      ]
+    },
+    "tone": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ground", "ink", "mark", "word", "highlight", "cut"],
+      "properties": {
+        "ground": {"$ref": "#/$defs/role"},
+        "ink": {"$ref": "#/$defs/role"},
+        "mark": {"$ref": "#/$defs/role"},
+        "word": {"$ref": "#/$defs/role"},
+        "cut": {"$ref": "#/$defs/role"},
+        "highlight": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ground", "ink"],
+          "properties": {"ground": {"$ref": "#/$defs/role"}, "ink": {"$ref": "#/$defs/role"}}
+        }
+      }
+    },
+    "engine": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["type", "colours", "tones", "caption", "title", "grounds", "tint", "transitions", "sfx", "tracking", "flat", "reach"],
+      "properties": {
+        "flat": {"$ref": "#/$defs/flat"},
+        "reach": {"$ref": "#/$defs/reach"},
+        "type": {
+          "type": "object",
+          "required": ["title", "accent", "label", "caption", "mono", "mono_bold"],
+          "propertyNames": {"$ref": "#/$defs/role"},
+          "additionalProperties": {"type": "string"},
+          "description": "Where the look uses which bundled face (assets/look-fonts.json)."
+        },
+        "colours": {"type": "object", "additionalProperties": {"$ref": "#/$defs/colour"}},
+        "tones": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["ink", "paper", "volt", "tomato"],
+          "properties": {
+            "ink": {"$ref": "#/$defs/tone"},
+            "paper": {"$ref": "#/$defs/tone"},
+            "volt": {"$ref": "#/$defs/tone"},
+            "tomato": {"$ref": "#/$defs/tone"}
+          }
+        },
+        "caption": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["size", "min_size", "max_chars", "word_padding", "word_gap", "style"],
+          "properties": {
+            "size": {"type": "integer", "minimum": 72, "maximum": 150},
+            "min_size": {"type": "integer", "minimum": 72},
+            "max_chars": {"type": "integer", "minimum": 8},
+            "word_padding": {"type": "number", "minimum": 0},
+            "word_gap": {"type": "number", "minimum": 0},
+            "style": {"enum": ["surligne", "couleur"]},
+            "upper": {"type": "boolean"}
+          }
+        },
+        "title": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["size", "min_size", "leading"],
+          "properties": {
+            "size": {"type": "integer", "minimum": 72},
+            "min_size": {"type": "integer", "minimum": 56},
+            "leading": {"type": "number", "minimum": 0.8, "maximum": 1.4}
+          }
+        },
+        "terminal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["advance", "min", "max"],
+          "properties": {
+            "advance": {"type": "number"},
+            "min": {"type": "integer", "minimum": 36},
+            "max": {"type": "integer"}
+          }
+        },
+        "grounds": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["stage", "title", "cta"],
+          "description": "Which tone each kind of scene stands on.",
+          "properties": {
+            "stage": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/toneName"}},
+            "title": {"$ref": "#/$defs/toneName"},
+            "cta": {"$ref": "#/$defs/toneName"}
+          }
+        },
+        "tint": {
+          "type": "array",
+          "minItems": 1,
+          "items": {"$ref": "#/$defs/role"},
+          "description": "The roles a free accent (#RRGGBB, a brand) takes over, each moved until it reads."
+        },
+        "transitions": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "sfx": {"type": "string"},
+        "tracking": {"type": "number", "minimum": -0.06, "maximum": 0.1},
+        "upper": {"type": "boolean"}
+      }
+    }
+  }
+}

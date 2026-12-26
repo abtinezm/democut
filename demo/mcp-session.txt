@@ -1,0 +1,30 @@
+$ claude -p --model sonnet --mcp-config mcp.json
+
+> Crée un projet DemoCut « meta-demo » avec mon enregistrement studio-session.mp4.
+> Note mes remarques : « ouvre sur la vidéo finie », « montre le changement de style », « finis par lien en bio ».
+> Style : salle de montage, volt sur encre. Puis fais un premier plan, et dis-moi en deux phrases ce qu'il contient.
+
+Je crée le projet, ajoute l'enregistrement, note les trois remarques et applique le style demandé.
+
+create_project  meta-demo
+   create_project: done
+
+Projet créé. J'ajoute maintenant l'enregistrement, les remarques et le style en parallèle.
+
+add_inputs      studio-session.mp4
+   add_inputs: studio-session.mp4, 1440x900, 55.37 s
+add_comment     ouvre sur la vidéo finie
+   add_comment: comment c1 kept
+add_comment     montre le changement de style
+   add_comment: comment c2 kept
+add_comment     finis par lien en bio
+   add_comment: comment c3 kept
+set_style       salle-de-montage ink volt
+   set_style: done
+
+L'enregistrement est ajouté (55 s, 1440×900), les trois remarques sont notées, et le style salle-de-montage (encre + volt) est appliqué. Je lance le premier plan.
+
+draft_plan      meta-demo
+   draft_plan: version 1 of the plan, 24.97 s
+
+Le premier plan (révision 1, ~25 s) est en place : un hook de 1,9 s suivi de cinq plans de 4 s pris dans `studio-session.mp4` (zooms successifs sur différentes zones de l'écran), puis une carte finale « Essaie meta-demo ». Les trois remarques (ouvrir sur la vidéo finie, montrer le changement de style, finir par « lien en bio ») sont enregistrées mais pas encore appliquées — il reste à réécrire la voix des scènes et réorganiser l'ouverture/la fin avant un `set_plan` qui les résout.
