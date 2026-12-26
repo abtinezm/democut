@@ -1,10 +1,19 @@
-![DemoCut — Your code, in motion. Three vertical cuts of the same terminal session.](docs/democut.png)
+<p align="center">
+  <a href="https://abtinezm.github.io/democut/"><img src="docs/hook.gif" width="300" alt="Nobody reads your README. Your screen recording? Unreadable. DemoCut turns it into a video."></a>
+</p>
 
 # DemoCut
 
-**Turn screen recordings and terminal output into vertical product demos.** Pick the moments worth showing, frame the action for a phone and render a captioned MP4 on your own machine.
+**Nobody reads your README. Show them a video instead.**
 
-[Watch the demos](https://abtinezm.github.io/democut/) · [Quickstart](#quickstart) · [Studio](#the-studio) · [All 11 looks](GUIDE.md#looks) · [MCP & HTTP](docs/INTEGRATIONS.md) · [Full guide](GUIDE.md)
+You built something good, then posted a wall of text or a desktop recording nobody can read on a phone. DemoCut takes that same recording, or your terminal output, zooms in on what matters, adds captions and gives you a vertical MP4. It is free and renders on your own machine.
+
+**[▶ Watch the 30-second film with sound](https://abtinezm.github.io/democut/)** · [Make your first video](#quickstart) · [Studio](#the-studio) · [All 11 looks](GUIDE.md#looks) · [MCP & HTTP](docs/INTEGRATIONS.md) · [Full guide](GUIDE.md)
+
+| What you post today | What DemoCut gives you |
+| :---: | :---: |
+| <img src="docs/before.jpg" width="240" alt="A desktop recording shrunk to the width of a phone: the text is tiny"> | <img src="docs/after.jpg" width="240" alt="The same moment framed by DemoCut: the task list fills the screen, with a caption below"> |
+| A whole desktop squeezed into a phone | The part that matters, big enough to read |
 
 ## Quickstart
 
@@ -57,6 +66,6 @@ Replace `riso-zine` with `swiss-brutal` or `neon-arcade` to compare. Drafts skip
 
 DemoCut code is [MIT](LICENSE). [Fonts](docs/FONTS.md), [emoji](democut/assets/emoji/LICENSE.txt), [voices](GUIDE.md#licences-and-credits) and [Remotion](https://www.remotion.dev/license) have their own terms.
 
-The previews include cropped and recolored photographs found via Openverse: [Zenith Z-19 Terminal](https://www.flickr.com/photos/15587432@N02/3281139507) by ajmexico and [Typewriter Keys](https://www.flickr.com/photos/26756905@N07/2748289822) by hill.josh, both under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The narration in the web previews is AI-generated with ElevenLabs (voice: Liam). See [third-party notices](THIRD_PARTY_NOTICES.md).
+The previews include cropped and recolored photographs found via Openverse: [Zenith Z-19 Terminal](https://www.flickr.com/photos/15587432@N02/3281139507) by ajmexico and [Typewriter Keys](https://www.flickr.com/photos/26756905@N07/2748289822) by hill.josh, both under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The narration in the film and the web previews is AI-generated with ElevenLabs (voice: Liam). The app in the film is a synthetic sample. See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 Built by **Abtin Mahi**.

@@ -11,6 +11,7 @@ demo/assets/
 
 # Media never belongs in the repository -- except the bundled OFL fonts
 *.mp4
+!docs/film.mp4
 *.mov
 *.wav
 *.aiff
