@@ -58,6 +58,51 @@ class WebCase(EnvironmentCase):
         return Path(make_image(self.path("raw.jpg"), 1000, 800)).read_bytes()
 
 
+PAGE = b"""<html><head><meta property="og:site_name" content="Acme">
+<meta property="og:image" content="https://cdn.example.org/share.png?w=1&amp;h=2">
+<link rel="apple-touch-icon" href="/icon.png"></head><body>
+<img src="data:image/png;base64,xx"><img src="/logo.svg"><img src="http://169.254.169.254/x.png">
+<img src="small.png" srcset="small.png 1x, big.png 2x" alt="The editor"></body></html>"""
+
+
+class OfficialTests(WebCase):
+    URL = "https://acme.example.org/product/"
+    REQUEST = {"kind": "image", "query": "official", "page": URL, "pick": None}
+
+    def test_a_page_lists_its_pictures_and_their_owner(self):
+        self.web.answers = {"acme.example.org": PAGE}
+        found = web_assets.page_pictures(self.URL)
+        self.assertEqual([item["download_url"] for item in found][:3], [
+            "https://cdn.example.org/share.png?w=1&h=2", "https://acme.example.org/icon.png",
+            "https://169.254.169.254/x.png"])
+        self.assertEqual(found[-1]["download_url"], "https://acme.example.org/product/big.png")
+        self.assertEqual(found[0]["licence"], "\u00a9 Acme, all rights reserved")
+
+    @requires_ffmpeg
+    def test_it_is_credited_to_its_owner_and_never_called_free(self):
+        self.web.answers = {"product/big.png": self.picture(), "acme.example.org": PAGE}
+        record = self.library.get(dict(self.REQUEST, pick="The editor"))
+        self.assertEqual(self.library.warnings, [])
+        line = web_assets.credits([record])[0]
+        self.assertIn("all rights reserved", line)
+        self.assertIn("no affiliation", line)
+        self.assertNotIn("CC", line)
+        self.assertNotIn("two colours", line)
+        self.web.answers = {}
+        self.assertEqual(self.library.get(dict(self.REQUEST, pick="The editor")), record)
+
+    def test_a_page_never_reaches_the_local_network(self):
+        self.web.answers = {"acme.example.org": PAGE}
+        self.assertIsNone(self.library.get(dict(self.REQUEST, pick=2)))
+        self.assertIn("private address", self.library.warnings[0])
+        self.assertEqual(len(self.web.asked), 1)
+
+    def test_a_search_result_cannot_claim_to_be_official(self):
+        self.web.answers = {"api.openverse.org": openverse(license="all-rights-reserved")}
+        with self.assertRaises(web_assets.AssetError):
+            web_assets.search_openverse("tv") or web_assets.search("tv", "openverse")
+
+
 class ImageTests(WebCase):
     REQUEST = {"kind": "image", "query": "old television", "provider": "openverse", "pick": None}
 

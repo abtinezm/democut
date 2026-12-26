@@ -603,6 +603,29 @@ def cmd_script(args) -> int:
 # assets
 # --------------------------------------------------------------------------
 
+def cmd_pictures(args) -> int:
+    """What a product shows of itself on its own page, to choose from."""
+    from democut import web_assets
+    folder = Path(args.out or "pictures")
+    try:
+        found = web_assets.collect(args.page, folder)
+    except web_assets.AssetError as exc:
+        print("error: %s" % exc, file=sys.stderr)
+        return EXIT_ERROR
+    if args.json:
+        print(json.dumps({"page": args.page, "folder": str(folder), "pictures": found}, indent=2,
+                         ensure_ascii=False))
+        return EXIT_OK
+    for item in found:
+        print("pick %-3d %-7s %4d x %-4d %s" % (item["number"], item["file"], item["width"],
+                                                item["height"], item["title"][:70]))
+    print("\nLook at them: %s" % (folder / "index.html"))
+    print('Use one: "web_image": {"page": "%s", "pick": %d}' % (args.page, found[0]["number"]))
+    print("They belong to %s. Use them to show that product, and keep the credit in post.md."
+          % found[0]["author"])
+    return EXIT_OK
+
+
 def cmd_assets(args) -> int:
     """Fetch what the plan's overlays ask for, and say under which licence."""
     from democut import web_assets
@@ -1090,6 +1113,13 @@ def build_parser() -> argparse.ArgumentParser:
     script_parser.add_argument("plan")
     script_parser.add_argument("--out", default=None, help="default: beside the plan")
     script_parser.set_defaults(func=cmd_script)
+
+    pictures_parser = subparsers.add_parser(
+        "pictures", help="list a product's own pictures from its page, to show the real thing")
+    pictures_parser.add_argument("page", help="for example https://openai.com/codex/")
+    pictures_parser.add_argument("--out", help="folder (default: pictures)")
+    pictures_parser.add_argument("--json", action="store_true")
+    pictures_parser.set_defaults(func=cmd_pictures)
 
     assets_parser = subparsers.add_parser(
         "assets", help="fetch the licensed images, logos and emoji a plan asks for")

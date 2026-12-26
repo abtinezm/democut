@@ -36,7 +36,8 @@ class ParserTests(unittest.TestCase):
             if hasattr(action, "choices") and action.choices
         ]
         commands = set(actions[0].choices)
-        self.assertEqual(commands, {"doctor", "inspect", "render", "qa", "hooks",
+        self.assertEqual(commands, {"doctor", "pictures",
+                                    "inspect", "render", "qa", "hooks",
                                     "motion-props", "assets", "voices", "script",
                                     "style", "mcp", "serve", "studio", "connect",
                                     "openapi", "app", "do", "radar", "film"})

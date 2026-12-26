@@ -123,7 +123,14 @@ const Face: React.FC<{
     case 'emoji':
       return <Emoji emoji={overlay} theme={theme} />;
     case 'image':
-      return <Print print={overlay} theme={theme} />;
+      return overlay.mode === 'cutout' ? (
+        <Img
+          src={staticFile(overlay.src)}
+          style={{width: '100%', height: '100%', objectFit: 'contain', filter: `drop-shadow(0 14px 0 ${theme.tones.ink.ground}48)`}}
+        />
+      ) : (
+        <Print print={overlay} theme={theme} />
+      );
     case 'logo':
       return <Logo logo={overlay} theme={theme} />;
     case 'counter':
@@ -293,6 +300,20 @@ export const Halftone: React.FC<{
   );
 };
 
+/** The product's own picture. All of it stays visible; the room left is the picture itself, blurred. */
+const Official: React.FC<{readonly src: string; readonly room?: number}> = ({src, room = 0}) => (
+  <div style={{position: 'absolute', inset: 0, overflow: 'hidden'}}>
+    <Img
+      src={staticFile(src)}
+      style={{position: 'absolute', width: '100%', height: '100%', objectFit: 'cover', scale: '1.3', filter: 'blur(38px)'}}
+    />
+    <Img
+      src={staticFile(src)}
+      style={{position: 'absolute', left: room, right: room, width: `calc(100% - ${2 * room}px)`, height: '100%', objectFit: 'contain'}}
+    />
+  </div>
+);
+
 const Print: React.FC<{readonly print: ImageOverlay; readonly theme: Theme}> = ({print, theme}) => (
   <div
     style={{
@@ -303,7 +324,7 @@ const Print: React.FC<{readonly print: ImageOverlay; readonly theme: Theme}> = (
     }}
   >
     <div style={{position: 'absolute', inset: `16px 16px ${print.lines.length > 0 ? print.size * 1.5 : 16}px`}}>
-      <Halftone src={print.src} theme={theme} tone={print.tone} />
+      {print.colour ? <Official src={print.src} /> : <Halftone src={print.src} theme={theme} tone={print.tone} />}
     </div>
     {print.lines.length > 0 ? (
       <div style={{position: 'absolute', left: 0, right: 0, bottom: print.size * 0.26}}>
@@ -323,7 +344,7 @@ const Insert: React.FC<{readonly overlay: ImageOverlay; readonly theme: Theme}> 
     return null;
   }
   // Two hard zoom steps, the way a meme is cut in.
-  const step = since < 11 ? 1.04 : 1.22;
+  const step = overlay.colour ? (since < 4 ? 1.3 - since * 0.07 : 1.02) : since < 11 ? 1.04 : 1.22;
   const landed = pop(since + 2, fps);
   const {ground, ink} = theme.tones[overlay.tone];
   // The words sit on the look's own ground: the colour of the photo that reads best there.
@@ -343,7 +364,11 @@ const Insert: React.FC<{readonly overlay: ImageOverlay; readonly theme: Theme}> 
       }}
     >
       <div style={{position: 'absolute', inset: 0, scale: String(step + since * 0.004), rotate: since < 11 ? '-1.5deg' : '1.5deg'}}>
-        <Halftone src={overlay.src} theme={theme} tone={overlay.tone} align={overlay.align} />
+        {overlay.colour ? (
+          <Official src={overlay.src} />
+        ) : (
+          <Halftone src={overlay.src} theme={theme} tone={overlay.tone} align={overlay.align} />
+        )}
       </div>
       {overlay.lines.length > 0 ? (
         <div style={{...centred, alignItems: 'flex-end', paddingBottom: 90}}>

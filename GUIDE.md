@@ -842,6 +842,30 @@ The FFmpeg engine draws the stickers, the counters and the accent word of every
 look but `salle-de-montage`. It draws no emoji, logo or web picture, and warns
 about each scene it simplifies.
 
+### The real pictures of a product
+
+A video about a tool is clearer when it shows the tool. Give DemoCut the product's page:
+
+```
+python -m democut pictures https://openai.com/codex/ --out pictures/codex
+```
+
+It downloads what the page shows and writes `pictures/codex/index.html`, to choose
+from. Stills become PNG. An animated GIF becomes an MP4 that a `capture` scene can
+play. GitHub project pages work too. Then, in the plan:
+
+```json
+{"web_image": {"page": "https://openai.com/codex/", "pick": 0, "mode": "insert", "at": 0, "for": 0.5}}
+```
+
+- `pick` is the number in the list, or a few words of the picture's description.
+- These pictures are shown whole and in their own colours, not as a halftone.
+- `mode` can also be `cutout`, for an icon alone.
+- **They are not free pictures.** They belong to the product's owner, and `post.md`
+  credits them that way. Use them to show the product you are talking about, never
+  to suggest that its owner made or approved your video.
+- DemoCut only opens the page you name. A `query` still searches free pictures only.
+
 ### The design of the Studio
 
 Every colour, size, radius and duration is in `democut/studio/tokens.css`.

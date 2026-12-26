@@ -127,14 +127,15 @@ def _overlay_defs() -> Dict[str, Any]:
                          ["name"], "name"),
         "web_image": overlay({
             "query": _text("two or three plain English words", 100),
+            "page": _text("instead of a query: the https page of the product whose own picture is shown", 300),
             "mode": _choice(overlays.IMAGE_MODES, "insert is a flash, photo a print on the "
-                                                  "table, background the whole scene"),
+                                                  "table, background the whole scene, cutout an icon alone"),
             "text": _text("a word stamped on it", 28),
             "pick": {"type": ["integer", "string"],
                      "description": "a result number, or an image id from assets.json"},
             "provider": _choice(overlays.PROVIDERS, "auto needs no key"),
             "align": _choice(overlays.IMAGE_ALIGN, "which side survives the vertical crop")},
-            ["query"], "query"),
+            [], "query"),
         "logo": overlay({"name": _text("Simple Icons slug, such as github", 40),
                          "label": _text("shown under it", 24)}, ["name"], "name"),
         "counter": _object(dict({

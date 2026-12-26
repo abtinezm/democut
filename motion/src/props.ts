@@ -124,7 +124,9 @@ export type EmojiOverlay = OverlayCommon & {
 export type ImageOverlay = OverlayCommon & {
   readonly kind: 'image';
   /** `insert` takes the whole window for a beat; `photo` is a small print. */
-  readonly mode: 'insert' | 'photo';
+  readonly mode: 'insert' | 'photo' | 'cutout';
+  /** A product's own picture: whole and in its own colours, never a halftone. */
+  readonly colour: boolean;
   readonly src: string;
   /** Which side of the photo survives the vertical crop. */
   readonly align: 'left' | 'center' | 'right';

@@ -1002,6 +1002,11 @@ class Builder(object):
                     "label": label, "size": size, "labelSize": small,
                     "rotate": self.angle("stamp"),
                     "box": (width, round(size * 0.86) + (small * 1.1 if data["label"] else 0) + 64)}
+        owned = record.get("licence_scope") == "names the product"
+        if item.mode == "cutout":
+            return {"kind": "image", "mode": "cutout", "src": src, "align": "center", "lines": [],
+                    "size": 44, "tone": "volt", "rotate": self.angle("stamp"), "colour": True,
+                    "box": (330, 330)}
         photo = item.mode == "photo"
         text, size = self.type.cased(data["text"]), 60 if photo else 132
         lines = sticker_lines(text) if text else []
@@ -1017,12 +1022,12 @@ class Builder(object):
             self.record(scene.id, "sticker", size, text)
         window = self.window()
         return {"kind": "image", "mode": "photo" if photo else "insert", "src": src,
-                "align": data["align"],
+                "align": data["align"], "colour": owned,
                 "lines": lines, "size": size,
                 # A print on its own colour of ground would melt into it.
                 "tone": "volt" if tone != "volt" else "tomato",
                 "rotate": self.angle("stamp") if photo else 0.0,
-                "box": (470, 560) if photo else (window["w"], window["h"])}
+                "box": (620, 470) if photo and owned else (470, 560) if photo else (window["w"], window["h"])}
 
     def clear_of(self, scene: Scene, item, face: Dict, area: Box, blocked) -> Dict:
         """The largest version of a sticker that finds room beside the text."""

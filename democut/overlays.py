@@ -23,7 +23,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from democut import theme
 
 KINDS = ("sticker", "emoji", "web_image", "logo", "counter")
-IMAGE_MODES = ("insert", "photo", "background")
+IMAGE_MODES = ("insert", "photo", "background", "cutout")
 PROVIDERS = ("auto", "openverse", "commons", "pexels", "unsplash")
 
 # Slots an author may name. The order is the preference when all are free.
@@ -122,7 +122,7 @@ _SHORTHAND = {"sticker": "text", "emoji": "name", "web_image": "query",
 _FIELDS = {
     "sticker": ("text", "tone", "shape"),
     "emoji": ("name",),
-    "web_image": ("query", "mode", "text", "pick", "provider", "align"),
+    "web_image": ("query", "page", "mode", "text", "pick", "provider", "align"),
     "logo": ("name", "label"),
     "counter": ("value", "from", "prefix", "suffix", "label", "source"),
 }
@@ -185,9 +185,14 @@ def _parse_one(kind: str, raw: Any, field: str,
                             % (field, data["name"], ", ".join(sorted(web_assets.EMOJI))))
     elif kind == "web_image":
         data["query"] = _string(raw, "query", field, problems, 100)
-        if len(data["query"]) < 2:
+        data["page"] = _string(raw, "page", field, problems, 300)
+        if data["page"] and not re.match(r"https://[^\s/]+\.[^\s]+$", data["page"]):
+            problems.append("%s.page: expected the https address of a product page" % field)
+        if len(data["query"]) < 2 and not data["page"]:
             problems.append("%s: an image needs a search query" % field)
         data["mode"] = _choice(raw, "mode", field, problems, IMAGE_MODES, "insert")
+        if data["mode"] == "cutout" and not data["page"]:
+            problems.append("%s: cutout is for a product's own icon, from its page" % field)
         data["align"] = _choice(raw, "align", field, problems, IMAGE_ALIGN, "center")
         data["text"] = _string(raw, "text", field, problems, 28)
         data["provider"] = _choice(raw, "provider", field, problems, PROVIDERS, "auto")

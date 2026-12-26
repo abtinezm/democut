@@ -11,6 +11,10 @@ Sources, all free and none needing an account:
 * logos: Simple Icons through Iconify, only to name a tool.
 * emoji: Microsoft Fluent Emoji 3D (MIT). A dozen ship with the package.
 
+* a product's own pictures, from a page the plan names (``"page"``). They stay
+  their owner's: credited as such, shown whole and in their own colours, only to
+  identify the product. DemoCut never searches for these on its own.
+
 Everything fetched is written to ``web-assets/`` next to the plan, with
 ``assets.json`` recording where it came from, who made it and under which
 licence. The render reads that cache first, so a plan renders offline once its
@@ -25,6 +29,8 @@ from __future__ import annotations
 
 import datetime
 import hashlib
+import html
+import html.parser
 import ipaddress
 import json
 import os
@@ -317,6 +323,87 @@ SEARCHES = {"openverse": search_openverse, "commons": search_commons,
             "pexels": search_pexels, "unsplash": search_unsplash}
 
 
+# --------------------------------------------------------------------------
+# A product's own pictures
+# --------------------------------------------------------------------------
+
+OWNED = "names the product"
+MAX_PAGE_BYTES = 6 * 1024 * 1024
+MIN_OWNED_SIDE = 120
+_NOT_A_PICTURE = re.compile(r"\.(svg|ico|js|css|woff2?)(\?|$)|img\.shields\.io|avatars\.|/badge|//github\.githubassets\.com", re.I)
+
+
+class _Pictures(html.parser.HTMLParser):
+    """The share image, the touch icon, then every picture in reading order."""
+
+    def __init__(self):
+        super().__init__()
+        self.site, self.title = "", ""
+        self.first, self.rest = [], []  # type: List[Tuple[str, str]], List[Tuple[str, str]]
+
+    def handle_starttag(self, tag, attrs):
+        data = {key: value or "" for key, value in attrs}
+        name = (data.get("property") or data.get("name") or "").lower()
+        if tag == "meta" and name in ("og:image", "og:image:url", "twitter:image"):
+            self.first.append((data.get("content", ""), "share image"))
+        elif tag == "meta" and name == "og:site_name":
+            self.site = data.get("content", "")
+        elif tag == "meta" and name == "og:title":
+            self.title = data.get("content", "")
+        elif tag == "link" and "apple-touch-icon" in data.get("rel", ""):
+            self.first.append((data.get("href", ""), "icon"))
+        elif tag == "img":
+            largest = [part.split()[0] for part in data.get("srcset", "").split(", ") if part.strip()]
+            self.rest.append((largest[-1] if largest else data.get("src") or data.get("data-src", ""),
+                              data.get("alt", "")))
+        elif tag == "video" and data.get("poster"):
+            self.rest.append((data["poster"], "video poster"))
+
+
+def page_pictures(page: str) -> List[Dict[str, Any]]:
+    """What a product shows of itself on one page, best known first."""
+    if not _https(page):
+        raise AssetError("a page starts with https://")
+    reader = _Pictures()
+    reader.feed(fetch(page, MAX_PAGE_BYTES, {"Accept": "text/html"}).decode("utf-8", "replace"))
+    host = re.sub(r"^www\.", "", urllib.parse.urlsplit(page).hostname or "")
+    owner = _plain(reader.site, 60) or host
+    if host == "github.com":            # the repository's owner, not GitHub
+        owner = _plain(urllib.parse.urlsplit(page).path.strip("/").split("/")[0], 60) or host
+    found, seen = [], set()
+    for address, label in reader.first + reader.rest:
+        url = _https(urllib.parse.urljoin(page, address.strip()))
+        if not url or url in seen or _NOT_A_PICTURE.search(url):
+            continue
+        seen.add(url)
+        found.append(_candidate(
+            id="page:%s" % hashlib.sha256(url.encode("utf-8")).hexdigest()[:10],
+            provider=host, title=_plain(label, 80) or _plain(reader.title, 80) or host,
+            author=owner, author_url="", licence="\u00a9 %s, all rights reserved" % owner,
+            licence_scope=OWNED, licence_url="", source_url=page,
+            download_url=url, preview_url=url, width=0, height=0))
+    if not found:
+        raise AssetError("no picture on %s" % page)
+    return found
+
+
+def choose(candidates: List[Dict[str, Any]], pick: Any) -> List[Dict[str, Any]]:
+    """By number, by id, or by a piece of the picture's address or description."""
+    if pick is None:
+        return candidates
+    if isinstance(pick, int):
+        if pick >= len(candidates):
+            raise AssetError("only %d results, no number %d" % (len(candidates), pick))
+        return [candidates[pick]]
+    exact = [item for item in candidates if item["id"] == pick]
+    if not exact and candidates and candidates[0].get("licence_scope") == OWNED:
+        exact = [item for item in candidates
+                 if pick.lower() in (item["download_url"] + " " + item["title"]).lower()]
+    if not exact:
+        raise AssetError("image %s is no longer in the results" % pick)
+    return exact
+
+
 def _licensed(item: Dict[str, Any]) -> bool:
     """Require usable provenance and an explicitly supported licence."""
     if not all(isinstance(item.get(key), str) and item[key].strip()
@@ -324,6 +411,9 @@ def _licensed(item: Dict[str, Any]) -> bool:
         return False
     if not _https(item['source_url']):
         return False
+    # A product's own picture, from the page the author named. No licence is claimed.
+    if item.get('licence_scope') == OWNED:
+        return item['licence'].startswith('\u00a9 ')
     # A logo needs its own licence: the collection's CC0 does not cover a brand.
     if item.get('kind') == 'logo':
         return (item.get('licence_scope') == 'this icon'
@@ -380,6 +470,9 @@ def request_of(overlay) -> Optional[Dict[str, Any]]:
     if overlay.kind == "logo":
         return {"kind": "logo", "name": overlay.data["name"]}
     if overlay.kind == "web_image":
+        if overlay.data.get("page"):
+            return {"kind": "image", "query": overlay.data["query"] or "official",
+                    "page": overlay.data["page"], "pick": overlay.data["pick"]}
         return {"kind": "image", "query": overlay.data["query"],
                 "provider": overlay.data["provider"], "pick": overlay.data["pick"]}
     return None
@@ -562,16 +655,8 @@ class Library(object):
             note="a trademark of its owner, shown only to name the tool")
 
     def _fetch_image(self, request: Dict[str, Any]) -> Dict[str, Any]:
-        candidates = search(request["query"], request["provider"])
-        pick = request["pick"]
-        if isinstance(pick, str):
-            candidates = [item for item in candidates if item["id"] == pick]
-            if not candidates:
-                raise AssetError("image %s is no longer in the results" % pick)
-        elif isinstance(pick, int):
-            if pick >= len(candidates):
-                raise AssetError("only %d results, no number %d" % (len(candidates), pick))
-            candidates = [candidates[pick]]
+        candidates = choose(page_pictures(request["page"]) if request.get("page")
+                            else search(request["query"], request["provider"]), request["pick"])
         problem = AssetError("nothing to download")
         for item in candidates[:4]:
             try:
@@ -588,18 +673,23 @@ class Library(object):
         if not suffix:
             raise AssetError("%s is not a JPEG, PNG or WebP" % item["id"])
         self.root.mkdir(parents=True, exist_ok=True)
-        name = "%s.jpg" % self.key(request).replace(":", "-")
-        source, target = self.root / (".download" + suffix), self.root / (".ready.jpg")
+        owned = item.get("licence_scope") == OWNED   # kept as it is, transparency included
+        ending = ".png" if owned else ".jpg"
+        name = self.key(request).replace(":", "-") + ending
+        source, target = self.root / (".download" + suffix), self.root / (".ready" + ending)
         try:
             source.write_bytes(raw)
             # Re-encoded, so what the browser opens is a file FFmpeg wrote, at
             # a sane size and without the original's metadata.
             ffmpeg.ffmpeg(["-i", str(source), "-vf",
                            "scale='min(%d,iw)':'min(%d,ih)':force_original_aspect_ratio="
-                           "decrease:flags=lanczos,format=yuvj420p"
-                           % (MAX_IMAGE_SIDE, MAX_IMAGE_SIDE),
-                           "-frames:v", "1", "-update", "1", "-q:v", "4", str(target)])
+                           "decrease:flags=lanczos,format=%s"
+                           % (MAX_IMAGE_SIDE, MAX_IMAGE_SIDE, "rgba" if owned else "yuvj420p"),
+                           "-frames:v", "1", "-update", "1"]
+                          + ([] if owned else ["-q:v", "4"]) + [str(target)])
             size = ffmpeg.probe(target).display_size()
+            if owned and min(size) < MIN_OWNED_SIDE:
+                raise AssetError("%s is only %d x %d" % (item["id"], size[0], size[1]))
             data = target.read_bytes()
         finally:
             for path in (source, target):
@@ -612,7 +702,9 @@ class Library(object):
             author_url=item["author_url"], licence=item["licence"],
             licence_url=item["licence_url"], source_url=item["source_url"],
             provider=item["provider"], width=size[0], height=size[1],
-            modified="cropped and printed in two colours by DemoCut")
+            **({"licence_scope": OWNED, "note": "shown to identify the product; "
+                "no affiliation or endorsement"} if owned else
+               {"modified": "cropped and printed in two colours by DemoCut"}))
 
 
 def image_suffix(data: bytes) -> Optional[str]:
@@ -622,7 +714,58 @@ def image_suffix(data: bytes) -> Optional[str]:
         return ".png"
     if data[:4] == b"RIFF" and data[8:12] == b"WEBP":
         return ".webp"
+    if data[:6] in (b"GIF87a", b"GIF89a"):
+        return ".gif"
     return None
+
+
+def collect(page: str, folder: Path) -> List[Dict[str, Any]]:
+    """Download what a page shows, for the author to choose from.
+
+    Stills become PNG. An animated GIF becomes an MP4, which a ``capture`` scene can play.
+    """
+    folder = Path(folder)
+    folder.mkdir(parents=True, exist_ok=True)
+    kept = []
+    for number, item in enumerate(page_pictures(page)):
+        source = folder / ".download"
+        try:
+            raw = fetch(item["download_url"], MAX_IMAGE_BYTES)
+            suffix = image_suffix(raw)
+            if not suffix:
+                continue
+            source = folder / (".download" + suffix)
+            source.write_bytes(raw)
+            size = ffmpeg.probe(source).display_size()
+            if min(size) < MIN_OWNED_SIDE:
+                continue
+            target = folder / ("%02d.%s" % (number, "mp4" if suffix == ".gif" else "png"))
+            if suffix == ".gif":
+                ffmpeg.ffmpeg(["-i", str(source), "-vf", "scale=trunc(iw/2)*2:trunc(ih/2)*2,format=yuv420p",
+                               "-c:v", "libx264", "-crf", "16", "-movflags", "+faststart", str(target)])
+            else:
+                ffmpeg.ffmpeg(["-i", str(source), "-frames:v", "1", "-update", "1", str(target)])
+            kept.append(dict(item, number=number, file=target.name, width=size[0], height=size[1]))
+        except (AssetError, ffmpeg.FFmpegError):
+            continue
+        finally:
+            if source.exists():
+                source.unlink()
+    if not kept:
+        raise AssetError("no usable picture on %s" % page)
+    plat.write_text(folder / "pictures.json", json.dumps(
+        {"page": page, "pictures": kept}, indent=2, ensure_ascii=False) + "\n")
+    cards = "".join(
+        '<figure><%s src="%s"%s><figcaption><b>pick %d</b> %s<br>%d x %d</figcaption></figure>' % (
+            "video" if item["file"].endswith("mp4") else "img", item["file"],
+            " muted loop autoplay></video" if item["file"].endswith("mp4") else "",
+            item["number"], html.escape(item["title"]), item["width"], item["height"]) for item in kept)
+    plat.write_text(folder / "index.html", (
+        '<!doctype html><meta charset="utf-8"><title>%s</title><style>body{font:16px system-ui;margin:24px;'
+        'display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;background:#ddd}'
+        'figure{margin:0;background:#fff;padding:10px}img,video{width:100%%;height:200px;object-fit:contain;'
+        'background:#bbb}</style>%s') % (html.escape(page), cards))
+    return kept
 
 
 def bundled_emoji(name: str) -> Optional[Dict[str, Any]]:
