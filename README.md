@@ -57,6 +57,6 @@ Replace `riso-zine` with `swiss-brutal` or `neon-arcade` to compare. Drafts skip
 
 DemoCut code is [MIT](LICENSE). [Fonts](docs/FONTS.md), [emoji](democut/assets/emoji/LICENSE.txt), [voices](GUIDE.md#licences-and-credits) and [Remotion](https://www.remotion.dev/license) have their own terms.
 
-The previews include cropped and recolored photographs found via Openverse: [Zenith Z-19 Terminal](https://www.flickr.com/photos/15587432@N02/3281139507) by ajmexico and [Typewriter Keys](https://www.flickr.com/photos/26756905@N07/2748289822) by hill.josh, both under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). See [third-party notices](THIRD_PARTY_NOTICES.md).
+The previews include cropped and recolored photographs found via Openverse: [Zenith Z-19 Terminal](https://www.flickr.com/photos/15587432@N02/3281139507) by ajmexico and [Typewriter Keys](https://www.flickr.com/photos/26756905@N07/2748289822) by hill.josh, both under [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/). The narration in the web previews is AI-generated with ElevenLabs (voice: Liam). See [third-party notices](THIRD_PARTY_NOTICES.md).
 
 Built by **Abtin Mahi**.
