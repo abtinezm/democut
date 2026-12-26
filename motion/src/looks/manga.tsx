@@ -257,11 +257,14 @@ export const manga: LookKit = {
     const frame = useCurrentFrame();
     const {c} = useLook(theme);
     const since = frame - 5;
+    const box: React.CSSProperties = {position: 'absolute', left: rect.x - 16, top: rect.y - 12, width: rect.w + 32, height: rect.h + 24, borderRadius: 20, scale: String(slam(since))};
+    // The scale makes a group of its element: the blend has to sit on that same element,
+    // or the ink multiplies with nothing and hides the picture.
     return since < 0 || since > 46 ? null : (
-      <div style={{position: 'absolute', left: rect.x - 16, top: rect.y - 12, width: rect.w + 32, height: rect.h + 24, scale: String(slam(since))}}>
-        <div style={{...fill, backgroundColor: c.accent, mixBlendMode: 'multiply', borderRadius: 20}} />
-        <div style={{...fill, boxShadow: `0 0 0 10px ${c.on_accent}`, borderRadius: 20}} />
-      </div>
+      <>
+        <div style={{...box, backgroundColor: c.accent, mixBlendMode: 'multiply'}} />
+        <div style={{...box, boxShadow: `0 0 0 10px ${c.on_accent}`}} />
+      </>
     );
   },
   Plate: ({block, theme}) => {

@@ -180,6 +180,18 @@ class ResolvingTests(unittest.TestCase):
                 self.assertRegex(colour, r"^#[0-9A-F]{6}$")
 
 
+class BlendTests(unittest.TestCase):
+    def test_the_manga_ink_blends_from_the_element_that_scales(self):
+        # Blended from inside a scaled parent, the yellow multiplied with nothing
+        # and covered the capture for a second and a half.
+        focus = re.search(r"  Focus: .*?\n  \},\n", (KITS / "manga.tsx").read_text(encoding="utf-8"), re.S).group(0)
+        blended = [line for line in focus.splitlines() if "mixBlendMode" in line]
+        self.assertEqual(len(blended), 1)
+        self.assertIn("...box", blended[0])
+        self.assertIn("scale:", next(line for line in focus.splitlines() if "const box" in line))
+        self.assertNotIn("<div style={box}>", focus)
+
+
 class GateTests(TempDirCase):
     """What no look may break, measured on a real plan without drawing it."""
 

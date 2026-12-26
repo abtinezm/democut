@@ -8,13 +8,14 @@ from pathlib import Path
 from democut import (assets, camera, captions, motion, overlays, presets, qa, rhythm,
                      sfx, stage, terminal_type, theme, voice)
 from democut.plan import EditPlan, PlanError
-from tests.helpers import SHIPPED, TempDirCase, make_image, make_voice_file, minimal_plan, requires_ffmpeg
+from tests.helpers import SHIPPED, TempDirCase, example_media, make_image, make_voice_file, minimal_plan, requires_ffmpeg
 from tests.test_motion import build_props
 
 REPO = Path(__file__).resolve().parent.parent
 
 
 def shipped(folder):
+    example_media()
     return EditPlan.load(str(REPO / folder / "edit-plan.json"))
 
 

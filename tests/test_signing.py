@@ -208,11 +208,15 @@ class Asked(_Studio):
         self.assertTrue(OPERATIONS["set_signature"].repeats)
 
 
+REGISTRY = Path(__file__).resolve().parents[1] / "docs" / "registry"
+
+
+@unittest.skipUnless((REGISTRY / "server.json").is_file(), "the registry sheet is not part of this copy")
 class TheRegistrySheet(unittest.TestCase):
     """Prepared, never sent: it still has to fit the registry's limits on that day."""
 
     def test_it_fits(self):
-        folder = Path(__file__).resolve().parents[1] / "docs" / "registry"
+        folder = REGISTRY
         sheet = json.loads((folder / "server.json").read_text(encoding="utf-8"))
         self.assertRegex(sheet["name"], r"^[a-zA-Z0-9.-]+/[a-zA-Z0-9._-]+$")
         self.assertLessEqual(len(sheet["description"]), 100)

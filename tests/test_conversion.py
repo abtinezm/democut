@@ -5,7 +5,7 @@ from __future__ import annotations
 import unittest
 from pathlib import Path
 
-from tests.helpers import REPO_ROOT, SHIPPED, TempDirCase, make_voice_file, requires_ffmpeg
+from tests.helpers import REPO_ROOT, SHIPPED, TempDirCase, example_media, make_voice_file, requires_ffmpeg
 from tests.test_motion import build_props
 
 from democut import captions, ffmpeg, motion, presets, qa, render, stage
@@ -15,6 +15,7 @@ OLD_CAPTION_PX = 80
 
 
 def shipped(folder):
+    example_media()
     return EditPlan.load(str(REPO_ROOT / folder / "edit-plan.json"))
 
 

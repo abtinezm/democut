@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import os
 import sys
 import tempfile
@@ -178,3 +180,18 @@ def minimal_plan(source, **overrides) -> dict:
     }
     plan.update(overrides)
     return plan
+
+
+def example_media() -> None:
+    """Draw the media of the shipped examples when this copy does not have them yet.
+
+    They are ignored by git, so a fresh download starts without any.
+    """
+    if not have_ffmpeg():
+        return
+    from tools import make_demo_app, make_demo_skill_artifact
+
+    for name, tool in (("app-session.mp4", make_demo_app), ("skill-artifact.png", make_demo_skill_artifact)):
+        if not (REPO_ROOT / "rushes" / name).is_file():
+            with contextlib.redirect_stdout(io.StringIO()):
+                tool.main()
